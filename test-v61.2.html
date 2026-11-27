@@ -989,7 +989,37 @@ function haversine(a,b){
   const h=Math.sin(dlat/2)**2+Math.cos(a.y*rad)*Math.cos(b.y*rad)*Math.sin(dlon/2)**2;
   return 2*R*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
 }
+// v61.5: ITS 서버가 Cloudflare(해외 경유) 접속에는 응답하지 않는 경우가 많아,
+// 브라우저(국내 PC·휴대폰)에서 ITS를 직접 조회하고, 실패할 때만 Worker 경유로 조회합니다.
+// (사용자 승인: ITS 키를 허용된 도메인의 브라우저에 전달)
+let ITS_KEY_CACHE=null;
+async function itsDirect(bounds){
+  const base=API_PROXY_BASE.replace(/\/$/,'');
+  const tf=async(u,ms)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{return await fetch(u,{signal:c.signal,headers:{'Accept':'application/json'}});}finally{clearTimeout(t);}};
+  if(!ITS_KEY_CACHE){
+    const kr=await tf(base+'/its-key',5000);
+    if(!kr.ok) throw new Error('ITS 키 없음 '+kr.status);
+    const kj=await kr.json(); if(!kj||!kj.key) throw new Error('ITS 키 없음');
+    ITS_KEY_CACHE=kj.key;
+  }
+  const u='https://openapi.its.go.kr:9443/eventInfo?'+new URLSearchParams({
+    apiKey:ITS_KEY_CACHE,type:'all',eventType:'all',
+    minX:String(bounds.minX),maxX:String(bounds.maxX),minY:String(bounds.minY),maxY:String(bounds.maxY),getType:'json'
+  }).toString();
+  const r=await tf(u,7000);
+  const raw=await r.text();
+  if(!r.ok) throw new Error('ITS 직접조회 '+r.status);
+  const data=JSON.parse(raw);
+  const rc=data?.header?.resultCode;
+  if(rc!=null && String(rc)!=='0') throw new Error('ITS 직접조회 resultCode '+rc);
+  return data;
+}
 async function itsEventInfo(apiKey,bounds){
+  try{ return await itsDirect(bounds); }
+  catch(e){ console.warn('[ITS] 직접조회 실패 → Worker 경유', e?.message||e); }
+  return await itsEventInfoViaWorker(apiKey,bounds);
+}
+async function itsEventInfoViaWorker(apiKey,bounds){
   // ITS 인증키는 브라우저에 두지 않고 Cloudflare Worker Secret에서 사용합니다.
   const url=API_PROXY_BASE.replace(/\/$/,'') + '/its-events?'
     +new URLSearchParams({
