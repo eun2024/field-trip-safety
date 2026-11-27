@@ -219,6 +219,74 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
 }
 @media print{.sc-float,.sc-jump .sc-go{display:none!important}.sc-print-note{display:block;font-size:12px;color:#b42318;margin:0 0 8px}#selfCheck,#selfCheck *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
+<style id="tbm-v61-4">
+/* ===== 위험지역 TBM 체크리스트 (v61.4) ===== */
+.tbm-flags{margin-top:14px;padding:12px;border:1px dashed #b9cfe0;border-radius:14px;background:#f8fbfd}
+.tbm-flag-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.tbm-flag{display:flex!important;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid #d1d5db;border-radius:12px;background:#fff;cursor:pointer;font-size:15px!important;font-weight:600!important}
+.tbm-flag input{width:20px!important;height:20px!important;min-height:0!important;accent-color:#1d4f73;margin:0}
+.tbm-flag:has(input:checked){border-color:#2f80c0;background:#eaf4fb}
+.tbm-flag-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tbm-history-btn,.tbm-actions button,.tbm-modal button{width:auto!important;min-height:0!important;padding:9px 13px;border-radius:10px;border:1.5px solid #cfdde8;background:#fff;color:#1d4f73;font-weight:700;cursor:pointer;font-size:14px}
+.tbm-jump{border-color:#f0b35a;background:#fff8ec;color:#8a4b00}
+#tbmCard{border:2px solid #f0b35a;scroll-margin-top:12px}
+.tbm-summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-size:19px;color:#1f2937}
+.tbm-summary::-webkit-details-marker{display:none}
+.tbm-summary:after{content:'▾';margin-left:4px;color:#6b7280}#tbmDetails:not([open]) .tbm-summary:after{content:'▸'}
+.tbm-badge{background:#1f4fb4;color:#fff;font-weight:800;font-size:13px;border-radius:6px;padding:3px 9px}
+.tbm-state{margin-left:auto;font-size:14px;font-weight:800;border-radius:999px;padding:4px 10px;background:#f1f6fa;color:#1d4f73;white-space:nowrap}
+.tbm-state.done{background:#dcfce7;color:#15803d}.tbm-state.report{background:#fee2e2;color:#b42318}.tbm-state.draft{background:#fff3dc;color:#a15c07}
+.tbm-trigger{margin:12px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tbm-chip{font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;background:#eaf4fb;color:#1d4f73}.tbm-chip.warn{background:#fff3dc;color:#8a4b00}
+.tbm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-bottom:12px}
+.tbm-grid label,.tbm-extra{display:grid;gap:4px;font-size:13px;font-weight:700;color:#374151}
+.tbm-grid input,.tbm-extra textarea{width:100%;font:inherit;font-weight:500;font-size:15px;padding:9px 10px;border:1.5px solid #d1d5db;border-radius:10px;background:#fff}
+.tbm-range{display:flex;gap:6px;align-items:center}.tbm-range input{min-width:0}
+.tbm-types{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}.tbm-lbl{font-size:13px;font-weight:700;color:#374151;width:100%}
+.tbm-type{display:flex!important;align-items:center;gap:6px;font-size:14px!important;font-weight:600!important;padding:6px 10px;border:1.5px solid #d1d5db;border-radius:10px;background:#fff}
+.tbm-type input{width:18px!important;height:18px!important;min-height:0!important;margin:0;accent-color:#1d4f73}
+.tbm-group{border:1px solid #e5e7eb;border-radius:14px;padding:10px 12px;margin:10px 0;background:#fff}
+.tbm-group h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px;color:#1f2937}
+.sc-badge.alt{background:#1f4fb4}
+.tbm-item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;margin:8px 0;border:1.5px solid #d1d5db;border-radius:12px;background:#fff}
+.tbm-item.yes{border-color:#4ade80;background:#f0fdf4}.tbm-item.no{border-color:#f87171;background:#fef2f2}
+.tbm-no{width:30px;height:30px;border-radius:8px;border:2px solid #9ca3af;display:grid;place-items:center;font-weight:800;color:#6b7280;font-size:14px}
+.tbm-item.yes .tbm-no{background:#16a34a;border-color:#16a34a;color:#fff}.tbm-item.no .tbm-no{background:#dc2626;border-color:#dc2626;color:#fff}
+.tbm-q{font-size:15px;font-weight:600;line-height:1.45;color:#1f2937;display:grid;gap:3px}
+.tbm-ev{font-size:12.5px;font-weight:600;color:#1d6fa5}
+.tbm-yn{display:flex;gap:6px}
+.tbm-yn label{position:relative;display:flex!important;align-items:center;justify-content:center;min-width:64px;padding:9px 10px;border:1.5px solid #d1d5db;border-radius:10px;background:#fff;font-size:15px!important;font-weight:700!important;cursor:pointer}
+.tbm-yn input{position:absolute!important;opacity:0;width:1px!important;height:1px!important;min-height:0!important}
+.tbm-yn label.y:has(input:checked){background:#16a34a;border-color:#16a34a;color:#fff}
+.tbm-yn label.n:has(input:checked){background:#dc2626;border-color:#dc2626;color:#fff}
+.tbm-yn label:has(input:focus-visible){outline:3px solid #2563eb;outline-offset:2px}
+.tbm-extra{margin-top:10px}.tbm-extra .hint{font-weight:400}
+.tbm-alert{margin:10px 0;padding:11px 13px;border-radius:12px;font-size:14px;line-height:1.5}
+.tbm-alert.bad{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}.tbm-alert.warn{background:#fff3dc;color:#8a4b00;border:1px solid #f6c77a}.tbm-alert.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.tbm-signs{margin-top:12px}.tbm-sub{font-size:13px;font-weight:700;color:#374151;margin-bottom:4px}
+.tbm-sign-row{display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,1fr) minmax(160px,1.4fr);gap:8px;align-items:center;margin:6px 0}
+.tbm-sign-row input{width:100%;font:inherit;font-size:14px;padding:8px 9px;border:1.5px solid #d1d5db;border-radius:10px}
+.tbm-pad{position:relative;height:64px;border:1.5px dashed #9ca3af;border-radius:10px;background:#fff}
+.tbm-pad canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.tbm-pad-hint{position:absolute;inset:0;display:grid;place-items:center;color:#9ca3af;font-size:13px;pointer-events:none}.signed .tbm-pad-hint{display:none}
+.tbm-clear{position:absolute;right:4px;top:4px;width:auto!important;min-height:0!important;font-size:11px;padding:2px 6px;border:1px solid #d1d5db;border-radius:6px;background:#fff;color:#6b7280}
+.tbm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#tbmPrintBtn{background:#1d4f73;color:#fff;border-color:#1d4f73}
+#tbmSavedNote{margin-top:6px}
+.tbm-modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:16px}.tbm-modal[hidden]{display:none}
+.tbm-modal-box{width:min(720px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.tbm-modal-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.tbm-modal-head b{font-size:18px}.tbm-x{margin-left:auto}
+.tbm-rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid #e5e7eb;border-radius:12px;margin:8px 0}
+.tbm-rec-btns{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end}.tbm-rec .del{color:#b42318;border-color:#fca5a5}
+.tbm-modal-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+@media (max-width:760px){
+ .tbm-grid{grid-template-columns:minmax(0,1fr)}
+ .tbm-item{grid-template-columns:30px minmax(0,1fr)}.tbm-yn{grid-column:1/-1}.tbm-yn label{flex:1;padding:11px}
+ .tbm-sign-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tbm-sign-row b{grid-column:1/-1}.tbm-pad{grid-column:1/-1;height:80px}
+ .tbm-summary{font-size:17px;flex-wrap:wrap}
+}
+@media print{#tbmCard .tbm-actions,#tbmCard .tbm-clear,.tbm-history-btn,.tbm-modal{display:none!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -246,6 +314,15 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
       <div class="waypoint-meta">위에서 아래 순서대로 경유합니다.</div>
     </div>
 
+    <div class="tbm-flags">
+      <label>현장 해당사항 <span class="pill">해당 시 TBM 체크리스트(별첨1) 자동 작성</span></label>
+      <div class="tbm-flag-row">
+        <label class="tbm-flag"><input type="checkbox" id="flagIsland"><span>🚢 도서지역(선박 이용)</span></label>
+        <label class="tbm-flag"><input type="checkbox" id="flagDmz"><span>🚧 민통선 등 출입통제지역</span></label>
+      </div>
+      <div class="tbm-flag-foot"><span class="hint">기상악화(강수·강설·강풍·폭염·한파)는 점검 결과에서 자동으로 확인해 반영합니다.</span></div>
+    </div>
+
     <div style="margin-top:12px"><button id="runButton" class="full" onclick="runCheck()">출발 전 위험점검 실행</button></div>
     <div class="hint">출발지·도착지·경유지는 시·군·구 없이 <b>도로명 + 건물번호</b> 또는 <b>동/리 + 지번</b>으로 전국 검색할 수 있습니다. 예: <b>테헤란로 152</b>, <b>상림리 64-1</b>. 정확히 일치하는 후보가 1곳이면 자동 선택하고, 그 외에는 목록에서 확인해 주세요.</div>
   </div>
@@ -262,6 +339,7 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
         <div class="stat"><div class="name">기상위험</div><div id="weatherRisk" class="value">-</div></div>
       </div>
       <a id="scJump" class="sc-jump" href="#selfCheck"></a>
+      <a id="tbmJump" class="sc-jump tbm-jump" href="#tbmCard" hidden></a>
     </div>
 <div class="card">
       <b class="section-heading section-weather">출장 기상요약</b>
@@ -299,6 +377,7 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
       <b class="section-heading section-action">종합판정 상세</b>
       <div id="gradeExplain" style="margin-top:10px;line-height:1.7"></div><div id="coverage" class="hint" role="status"></div><section id="selfCheck" aria-labelledby="selfCheckTitle"><div class="sc-top"><div><span class="sc-eyebrow">출발 전 자가점검</span><h3 id="selfCheckTitle">출발 전 예방조치 확인</h3></div><span id="scCounter" class="sc-counter" aria-hidden="true">0 / 0</span></div><p class="sc-sub">실제로 확인한 항목을 눌러 체크하세요. 모두 체크하면 ‘출발 준비 완료’로 표시됩니다.</p><div class="sc-bar" aria-hidden="true"><i id="scBar"></i></div><div id="actionProgress" role="status" aria-live="polite"></div><div id="actionsList"></div></section><div class="hint">이 점검은 이동경로 참고용이며 현장 작업 위험성평가 및 출발 승인 절차를 대체하지 않습니다. 운전 중 조작하지 마세요.</div><button type="button" class="secondary print-button" onclick="window.print()">점검 결과 인쇄 / PDF 저장</button>
     </div>
+<div class="card" id="tbmCard" hidden><div id="tbmRoot"></div></div>
 <div class="card" style="opacity:.94">
       <details>
         <summary style="cursor:pointer;font-weight:700">경로 통과지역 사고위험 참고정보 <span class="pill">과거 통계 · 상세보기</span></summary>
@@ -928,6 +1007,8 @@ async function itsEventInfo(apiKey,bounds){
       r=await fetch(url+(i?'&_h=i'+i+'.'+Math.random().toString(36).slice(2,8):''),{method:'GET',headers:{'Accept':'application/json'},signal:c.signal});
       raw=await r.text();
       if((r.status===429||r.status>=500)&&i<2){ r=null; continue; }
+      // v61.4: ITS 서버는 첫 호출이 느린 경우가 많음 → Worker가 '일시 조회 불가'로 답하면 잠시 후 한 번 더 요청
+      if(i<2&&r.ok&&raw.includes('"ITS_TEMPORARILY_UNAVAILABLE"')){ r=null; await new Promise(res=>setTimeout(res,800)); continue; }
       break;
     }catch(e){ lastErr=e; r=null; }
     finally{ clearTimeout(timer); }
@@ -1312,6 +1393,8 @@ const reasons=[];
     if(grade[1]==='bad')extra.push(['관리자 협의 및 출장 연기·경로 변경 검토','종합판정 위험']);
     if(extra.length)groups.push(['위험요인별 추가점검',extra]);
     renderActions(groups);
+    try{ renderTBM({route:$('routeText').textContent,dest:d.display,distance:$('distance').textContent,duration:$('duration').textContent,grade:$('grade').textContent,weatherReasons:tbmWeatherReasons(forecasts),its:itsErr?'미조회':(itsNear.length+'건')}); }
+    catch(e){ log('TBM 표시 오류: '+((e&&e.message)||e)); }
     labelTables(); $('result').classList.remove('hidden');
   }catch(e){ log('ERROR: '+(e.stack||((e.name||'Error')+': '+e.message))); alert('점검 중 오류: '+e.message+'\n\n개발 로그를 확인해 주세요.'); }
   finally{$('loading').classList.add('hidden');$('runButton').disabled=false;}
@@ -1352,6 +1435,170 @@ function renderActions(groups){
  }
  update();
 }
+// ===================== v61.4: 위험지역 현장 출장 TBM 체크리스트 (별첨1) =====================
+// 해당사항(도서지역·민통선) 체크 또는 기상악화 자동감지 시 결과 화면에 자동 표시.
+// 작성 후 「별첨1 서식 인쇄·PDF」로 보관 (기기·서버에 저장하지 않음).
+const TBM_ITEMS=[
+ {no:1,g:'공통',t:'출장 일정·경로를 공유하고 동행자 및 소속 부서와 비상연락망을 확인하였는가'},
+ {no:2,g:'공통',t:'출장지역의 기상특보(풍랑·태풍·호우·대설·한파·폭염 등) 발효 여부를 확인하였는가'},
+ {no:3,g:'공통',t:'미끄럼 방지 신발 등 복장을 갖추고 넘어짐 위험구간(경사로·젖은 노면 등)을 공유하였는가'},
+ {no:4,g:'공통',t:'진드기·모기 등 매개체 감염 예방조치(긴소매 착용, 기피제 지참 등)를 하였는가'},
+ {no:5,g:'공통',t:'단독 출장 시 도착·복귀 보고 방법(시간·연락수단)을 정하였는가'},
+ {no:6,g:'공통',t:'급박한 위험 시 업무를 중지할 수 있음(작업중지권)을 숙지하였는가'},
+ {no:7,g:'도서지역',t:'선박 운항 여부를 확인하고 결항 시 복귀 대책(예비 일정·숙소)을 마련하였는가'},
+ {no:8,g:'도서지역',t:'승선 중 구명조끼 착용 및 승하선 시 안전수칙을 숙지하였는가'},
+ {no:9,g:'도서지역',t:'해양 긴급신고(122) 및 도서 내 보건·의료기관 위치를 확인하였는가'},
+ {no:10,g:'민통선 등',t:'출입 승인 및 관할 부대 협조 절차를 완료하였는가'},
+ {no:11,g:'민통선 등',t:'지정 경로 준수 및 지뢰 경고 구역 등 미확인 지역 진입 금지를 숙지하였는가'},
+ {no:12,g:'민통선 등',t:'군 통제 지시 및 촬영 제한 등 출입 준수사항을 숙지하였는가'}];
+let tbm=null;
+const tbmPad=n=>String(n).padStart(2,'0');
+const tbmYmd=d=>`${d.getFullYear()}-${tbmPad(d.getMonth()+1)}-${tbmPad(d.getDate())}`;
+const tbmLocalDT=d=>`${tbmYmd(d)}T${tbmPad(d.getHours())}:${tbmPad(d.getMinutes())}`;
+function tbmWeatherReasons(rows){
+  rows=(rows||[]).filter(Boolean); const has=v=>v!=null&&v!=='', out=[];
+  if(rows.some(r=>+r.POP>=70||['1','4'].includes(String(r.PTY))))out.push('강수(강수확률 70% 이상 또는 비 예보)');
+  if(rows.some(r=>['2','3'].includes(String(r.PTY))||(has(r.TMP)&&+r.TMP<=0)))out.push('눈·결빙(눈 예보 또는 영하 기온)');
+  if(rows.some(r=>+r.WSD>=9))out.push('강풍(풍속 9m/s 이상)');
+  if(rows.some(r=>has(r.TMP)&&+r.TMP>=33))out.push('폭염(33℃ 이상)');
+  if(rows.some(r=>has(r.TMP)&&+r.TMP<=-10))out.push('한파(-10℃ 이하)');
+  return out;
+}
+function tbmVisible(rec){const t=(rec||tbm).info.types;return TBM_ITEMS.filter(x=>x.g==='공통'||(x.g==='도서지역'&&t.island)||(x.g==='민통선 등'&&t.dmz));}
+function tbmStatus(rec){rec=rec||tbm;const v=tbmVisible(rec);if(v.some(x=>rec.answers[x.no]==='no'))return 'report';return v.every(x=>rec.answers[x.no])?'done':'draft';}
+const TBM_STATUS_LABEL={draft:'작성중',done:'확인 완료',report:'부서장 보고 필요'};
+function renderTBM(ctx){
+  const island=!!$('flagIsland')?.checked, dmz=!!$('flagDmz')?.checked, weatherBad=(ctx.weatherReasons||[]).length>0;
+  const now=new Date();
+  tbm={createdAt:now.toISOString(),
+    info:{dateFrom:tbmYmd(now),dateTo:tbmYmd(now),area:ctx.dest||'',types:{island,dmz,etc:!island&&!dmz},purpose:'',leaderDept:'',leaderName:'',tbmAt:tbmLocalDT(now)},
+    answers:{},extra:weatherBad?('기상악화 예상: '+ctx.weatherReasons.join(', ')):'',
+    signers:['관리감독자','출장자','동행자','동행자'].map(role=>({role,dept:'',name:'',sig:''})),
+    auto:{...ctx,weatherBad,triggered:island||dmz||weatherBad,checkedAt:now.toISOString()}};
+  drawTBM();
+}
+function tbmEvidence(no){
+  const a=tbm.auto||{}, w=a.weatherReasons||[];
+  if(no===1&&a.route)return `경로: ${a.route} · ${a.distance||''} · 예상 ${a.duration||''}`;
+  if(no===2)return w.length?`점검 결과 기상 주의: ${w.join(', ')} — 기상특보 발효 여부 확인`:'점검 결과 뚜렷한 기상 위험 신호 없음 — 기상특보는 기상청에서 별도 확인';
+  if(no===3&&w.some(x=>/강수|눈/.test(x)))return '강수·결빙 예보 — 젖은 노면·경사로 주의';
+  if(no===9)return '해양 긴급신고 122';
+  return '';
+}
+function drawTBM(){
+  const a=tbm.auto, i=tbm.info, card=$('tbmCard'); if(!card)return; card.hidden=false;
+  const chips=[i.types.island?'<span class="tbm-chip">🚢 도서지역</span>':'',i.types.dmz?'<span class="tbm-chip">🚧 민통선 등</span>':'',a.weatherBad?`<span class="tbm-chip warn">🌧 기상악화 예상: ${esc(a.weatherReasons.join(', '))}</span>`:''].join('');
+  $('tbmRoot').innerHTML=`<details id="tbmDetails" ${a.triggered?'open':''}>
+  <summary class="tbm-summary"><span class="tbm-badge">별첨1</span><b>위험지역 현장 출장 TBM 체크리스트</b><span id="tbmState" class="tbm-state"></span></summary>
+  <div class="tbm-trigger">${a.triggered?`<b>해당사항</b> ${chips}`:'<span class="hint">현장 해당사항(도서지역·민통선)과 기상악화 신호가 없습니다. 기타 위험지역 출장이면 아래에서 작성하세요.</span>'}</div>
+  <div class="tbm-grid">
+    <label>출장일자<span class="tbm-range"><input type="date" data-f="dateFrom" value="${esc(i.dateFrom)}"> ~ <input type="date" data-f="dateTo" value="${esc(i.dateTo)}"></span></label>
+    <label>출장지역<input data-f="area" value="${esc(i.area)}"></label>
+    <div class="tbm-types"><span class="tbm-lbl">구분</span>
+      <label class="tbm-type"><input type="checkbox" data-t="island" ${i.types.island?'checked':''}> 도서지역</label>
+      <label class="tbm-type"><input type="checkbox" data-t="dmz" ${i.types.dmz?'checked':''}> 민통선</label>
+      <label class="tbm-type"><input type="checkbox" data-t="etc" ${i.types.etc?'checked':''}> 기타</label></div>
+    <label>출장목적<input data-f="purpose" value="${esc(i.purpose)}" placeholder="예: 현장조사(표준지 조사)"></label>
+    <label>TBM실시자(관리감독자) 소속<input data-f="leaderDept" value="${esc(i.leaderDept)}" placeholder="소속 부서"></label>
+    <label>TBM실시자 성명<input data-f="leaderName" value="${esc(i.leaderName)}" placeholder="성명"></label>
+    <label>TBM 일시<input type="datetime-local" data-f="tbmAt" value="${esc(i.tbmAt)}"></label>
+  </div>
+  <div id="tbmItems"></div>
+  <label class="tbm-extra">추가 위험요인<span class="hint">현장 특성상 추가로 확인한 위험요인 및 안전대책</span><textarea data-f="extra" rows="3">${esc(tbm.extra)}</textarea></label>
+  <div id="tbmAlert"></div>
+  <div class="tbm-signs"><div class="tbm-sub">서명</div>${tbm.signers.map((g,k)=>`<div class="tbm-sign-row" data-k="${k}"><b>${esc(g.role)}</b><input data-s="dept" value="${esc(g.dept)}" placeholder="소속"><input data-s="name" value="${esc(g.name)}" placeholder="성명"><div class="tbm-pad"><canvas aria-label="${esc(g.role)} 서명란"></canvas><button type="button" class="tbm-clear">지우기</button><span class="tbm-pad-hint">여기에 서명</span></div></div>`).join('')}</div>
+  <div class="tbm-actions"><button type="button" id="tbmPrintBtn">🖨 별첨1 서식 인쇄·PDF</button></div>
+  <div class="hint">입력 내용은 저장되지 않습니다. 작성 후 인쇄·PDF로 보관하세요. (소속·성명·서명을 비워 두면 출력 후 직접 기재할 수 있습니다)</div></details>`;
+  const jump=$('tbmJump');
+  if(jump){ jump.hidden=!a.triggered; jump.onclick=e=>{e.preventDefault();$('tbmDetails').open=true;$('tbmCard').scrollIntoView({behavior:'smooth',block:'start'});}; }
+  drawTBMItems(); setupTbmPads(); updateTBMState();
+  const root=$('tbmRoot');
+  root.oninput=root.onchange=e=>{
+    const el=e.target;
+    if(el.dataset.f){ if(el.dataset.f==='extra')tbm.extra=el.value; else tbm.info[el.dataset.f]=el.value; }
+    else if(el.dataset.t){ tbm.info.types[el.dataset.t]=el.checked; if(el.dataset.t!=='etc'&&el.checked){tbm.info.types.etc=false;root.querySelector('[data-t="etc"]').checked=false;} drawTBMItems(); }
+    else if(el.dataset.s){ tbm.signers[+el.closest('.tbm-sign-row').dataset.k][el.dataset.s]=el.value; }
+    else if(el.name&&el.name.startsWith('tbmq')){ tbm.answers[+el.name.slice(4)]=el.value; }
+    else return;
+    updateTBMState();
+  };
+  $('tbmPrintBtn').onclick=()=>printTbm(tbm);
+  $('tbmDetails').ontoggle=()=>{ if($('tbmDetails').open) setupTbmPads(); };
+}
+function drawTBMItems(){
+  const v=tbmVisible(); let html='', g='';
+  for(const x of v){
+    if(x.g!==g){ if(g)html+='</section>'; g=x.g; html+=`<section class="tbm-group"><h4><span class="sc-badge ${g==='공통'?'':'alt'}">${esc(g)}</span>${g==='공통'?'모든 위험지역 출장':g==='도서지역'?'선박 이용 도서지역':'민통선 등 출입통제지역'}</h4>`; }
+    const ans=tbm.answers[x.no]||'', ev=tbmEvidence(x.no);
+    html+=`<div class="tbm-item ${ans}"><span class="tbm-no">${x.no}</span><div class="tbm-q">${esc(x.t)}${ev?`<small class="tbm-ev">${esc(ev)}</small>`:''}</div><div class="tbm-yn" role="radiogroup" aria-label="${x.no}번 확인"><label class="y"><input type="radio" name="tbmq${x.no}" value="yes" ${ans==='yes'?'checked':''}>예</label><label class="n"><input type="radio" name="tbmq${x.no}" value="no" ${ans==='no'?'checked':''}>아니오</label></div></div>`;
+  }
+  $('tbmItems').innerHTML=html+(g?'</section>':'');
+}
+function updateTBMState(){
+  const v=tbmVisible(), st=tbmStatus(), answered=v.filter(x=>tbm.answers[x.no]).length, noList=v.filter(x=>tbm.answers[x.no]==='no').map(x=>x.no);
+  $('tbmRoot').querySelectorAll('.tbm-item').forEach((el,k)=>{const a=tbm.answers[v[k].no]||'';el.classList.toggle('yes',a==='yes');el.classList.toggle('no',a==='no');});
+  $('tbmState').textContent=`${answered} / ${v.length}`; $('tbmState').className='tbm-state '+st;
+  let h='';
+  if(st==='report')h+=`<div class="tbm-alert bad">⛔ ‘아니오’ 항목(${noList.join(', ')}번)이 있습니다. <b>출장을 연기·중지하고 소속 부서장에게 보고</b>하세요.</div>`;
+  if(tbm.auto.weatherBad)h+=`<div class="tbm-alert warn">🌧 기상악화 예상(${esc(tbm.auto.weatherReasons.join(', '))}) — 기상특보 발효·선박 통제 시 <b>출장을 연기·중지하고 소속 부서장에게 보고</b>(별첨1 기준)</div>`;
+  if(st==='done'&&!tbm.auto.weatherBad)h+='<div class="tbm-alert ok">✅ TBM 확인 완료 — 「별첨1 서식 인쇄·PDF」로 보관하세요.</div>';
+  $('tbmAlert').innerHTML=h;
+  const jump=$('tbmJump'); if(jump&&!jump.hidden)jump.innerHTML=`📋 위험지역 TBM 체크리스트 <b>${answered} / ${v.length}</b> <span class="sc-go">${st==='report'?'부서장 보고 필요':'작성하기 ↓'}</span>`;
+}
+function setupTbmPads(){
+  $('tbmRoot').querySelectorAll('.tbm-sign-row').forEach(row=>{
+    const k=+row.dataset.k, cv=row.querySelector('canvas'), dpr=window.devicePixelRatio||1, ctx=cv.getContext('2d');
+    const w=cv.clientWidth, h=cv.clientHeight; if(!w||!h)return;   // 접힌 상태면 펼칠 때 다시 설정
+    cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#111827';
+    if(tbm.signers[k].sig){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,w,h);im.src=tbm.signers[k].sig;row.classList.add('signed');}
+    let drawing=false,last=null;
+    const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+    cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawing=true;last=pt(e);row.classList.add('signed');};
+    cv.onpointermove=e=>{if(!drawing)return;const p=pt(e);ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();last=p;};
+    cv.onpointerup=cv.onpointercancel=()=>{if(!drawing)return;drawing=false;tbm.signers[k].sig=cv.toDataURL('image/png');};
+    row.querySelector('.tbm-clear').onclick=()=>{ctx.clearRect(0,0,w,h);tbm.signers[k].sig='';row.classList.remove('signed');};
+  });
+}
+function tbmDocHTML(r){
+  const i=r.info, vis=new Set(tbmVisible(r).map(x=>x.no)), fmtD=s=>s?s.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(m,y,mo,d)=>`${y}. ${+mo}. ${+d}.`):'';
+  const tAt=i.tbmAt?new Date(i.tbmAt):null, tbmAtTxt=tAt&&!isNaN(tAt)?`${tAt.getMonth()+1}월 ${tAt.getDate()}일 ${tbmPad(tAt.getHours())}:${tbmPad(tAt.getMinutes())}`:'';
+  const box=b=>b?'☑':'□';
+  const groups=[['공통',[1,2,3,4,5,6]],['도서<br>지역',[7,8,9]],['민통선<br>등',[10,11,12]]];
+  const rows=groups.map(([g,nos])=>nos.map((no,k)=>{const it=TBM_ITEMS[no-1],a=r.answers[no];
+    const chk=vis.has(no)?`${box(a==='yes')}예 &nbsp;${box(a==='no')}아니오`:'<span class="na">해당 없음</span>';
+    return `<tr>${k===0?`<th rowspan="${nos.length}" class="g">${g}</th>`:''}<td class="c">${no}</td><td>${esc(it.t)}</td><td class="c chk ${a==='no'?'no':''}">${chk}</td></tr>`;}).join('')).join('');
+  const sign=r.signers.map(g=>`<tr><th>${esc(g.role)}</th><td>${esc(g.dept)}</td><td>${esc(g.name)}</td><td class="sig">${g.sig?`<img src="${g.sig}" alt="서명">`:''}</td></tr>`).join('');
+  const st=tbmStatus(r), a=r.auto||{};
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>위험지역 현장 출장 TBM 체크리스트 ${esc(i.dateFrom)} ${esc(i.area)}</title><style>
+@page{size:A4 portrait;margin:10mm 11mm}*{box-sizing:border-box}body{font-family:'Malgun Gothic','맑은 고딕',system-ui,sans-serif;color:#000;font-size:10.5pt;margin:0}
+.head{display:flex;gap:10px;align-items:stretch;margin-bottom:8px}.tag{background:#1f4fb4;color:#fff;font-weight:800;font-size:16pt;padding:8px 16px;display:flex;align-items:center}.ttl{flex:1;border:1.5px solid #333;font-size:18pt;font-weight:800;padding:8px 14px;display:flex;align-items:center}
+table{width:100%;border-collapse:collapse;margin-bottom:8px}th,td{border:1px solid #444;padding:5px 6px;vertical-align:middle}th{background:#e9eef5;font-weight:700}.info th{width:17%}.info td{width:33%}
+.items{table-layout:fixed}.items thead th{background:#c9d7ea}.items td,.items th{padding:5px 6px}.c{text-align:center}.chk{white-space:nowrap}.chk.no{color:#b42318;font-weight:700}.na{color:#777}
+.extra td{height:46px;white-space:pre-wrap;vertical-align:top}.note{font-size:10pt;margin:4px 0 8px}.note b{color:#b42318}
+.sign th{width:17%}.sign td{height:36px}.sig{width:32%;text-align:center}.sig img{max-height:32px;max-width:100%}
+.sign,.meta{break-inside:avoid}.who{padding:4px 8px}.wf{display:flex;align-items:flex-end;gap:6px;width:100%}.wf+.wf{margin-top:5px}.wk{flex:none;color:#333}.wv{flex:1;min-width:0;min-height:1.3em;padding:0 3px;white-space:normal}
+.meta{font-size:8pt;color:#555;border-top:1px dashed #999;padding-top:5px;margin-top:6px}.stamp{display:inline-block;border:1.5px solid;padding:1px 6px;font-weight:700;margin-left:6px}.stamp.report{color:#b42318}.stamp.done{color:#15803d}.stamp.draft{color:#a15c07}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+</style></head><body>
+<div class="head"><div class="tag">별첨1</div><div class="ttl">위험지역 현장 출장 TBM 체크리스트</div></div>
+<table class="info"><tr><th>출장일자</th><td>${esc(fmtD(i.dateFrom))} ~ ${esc(fmtD(i.dateTo))}</td><th>출장지역</th><td>${esc(i.area)}</td></tr>
+<tr><th>구 분</th><td>${box(i.types.island)} 도서지역 &nbsp;${box(i.types.dmz)} 민통선 &nbsp;${box(i.types.etc)} 기타</td><th>출장목적</th><td>${esc(i.purpose)}</td></tr>
+<tr><th>TBM실시자<br>(관리감독자)</th><td class="who"><span class="wf"><span class="wk">소속</span><span class="wv">${esc(i.leaderDept)}</span></span><span class="wf"><span class="wk">성명</span><span class="wv">${esc(i.leaderName)}</span></span></td><th>TBM 일시</th><td>${esc(tbmAtTxt)}</td></tr></table>
+<table class="items"><colgroup><col style="width:9%"><col style="width:6%"><col><col style="width:19%"></colgroup><thead><tr><th>구분</th><th>No</th><th>확인 항목</th><th>확인</th></tr></thead><tbody>${rows}</tbody></table>
+<table class="extra"><tr><th style="width:9%">추가<br>위험요인</th><td>${esc(r.extra||'')}</td></tr></table>
+<div class="note">※ ‘아니오’ 항목이 있거나 기상특보 발효·선박 통제·출입 불허 시 <b>출장을 연기·중지하고 소속 부서장에게 보고</b></div>
+<table class="sign"><thead><tr><th>구 분</th><th>소 속</th><th>성 명</th><th>서 명</th></tr></thead><tbody>${sign}</tbody></table>
+<div class="meta">현장출장 경로 사전 위험점검 앱에서 작성 · 출력 ${esc(dtText(new Date()))}<span class="stamp ${st}">${TBM_STATUS_LABEL[st]}</span><br>경로: ${esc(a.route||'-')} · ${esc(a.distance||'')} · 예상 ${esc(a.duration||'')} · 종합판정 ${esc(a.grade||'-')} · 기상: ${esc((a.weatherReasons||[]).join(', ')||'특이 신호 없음')} · ITS ${esc(a.its||'-')}</div>
+</body></html>`;
+}
+function printTbm(r){
+  const html=tbmDocHTML(r), w=window.open('','_blank');
+  if(w){ w.document.open(); w.document.write(html+'<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>'); w.document.close(); return; }
+  const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000);},400);
+}
+
 function exactAddressCandidate(p,raw){
   const norm=v=>String(v||'').trim().replace(/\s+/g,' ').replace(/산\s*(?=\d)/g,'산 ').replace(/(동|리|가|읍|면|로|길)(?=산?\d)/g,'$1 ');
   const q=norm(raw);
