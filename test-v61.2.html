@@ -158,20 +158,25 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
 .action-group{border:1px solid #dcebe3;border-radius:14px;padding:12px;margin:12px 0;break-inside:avoid}.action-group h4{margin:0 0 10px;color:#08705c;font-size:17px}.action-check input{width:20px!important;height:20px!important;min-height:20px!important;flex:none}.action-check{display:flex!important;align-items:flex-start;gap:10px}#actionProgress{display:grid;gap:6px;color:#08705c}#actionProgress progress{width:100%;accent-color:#08705c}@media print{.action-group{break-inside:auto}.action-check{break-inside:avoid}#result .card:has(#actionsList){break-inside:auto}.grade{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 <style id="selfcheck-v61-3">
-#selfCheck{margin:18px 0 12px;border:2px solid #f2c94c;background:linear-gradient(180deg,#fffbeb,#fff 150px);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(180,83,9,.10)}
-#selfCheck.is-done{border-color:#16a34a;background:linear-gradient(180deg,#ecfdf3,#fff 150px);box-shadow:0 6px 18px rgba(22,163,74,.12)}
-.sc-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;color:#92400e;background:#fef3c7;border-radius:999px;padding:3px 10px}
+/* ===== 출발 전 자가점검 (v61.3) ===== */
+#selfCheck{margin:18px 0 12px;border:1.5px solid #cfdde8;background:#fff;border-radius:18px;padding:16px;scroll-margin-top:12px}
+#selfCheck.is-done{border:2px solid #16a34a;background:linear-gradient(180deg,#ecfdf3,#fff 160px)}
+.sc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sc-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;color:#1d4f73;background:#e6f0f7;border-radius:999px;padding:3px 10px}
 #selfCheck.is-done .sc-eyebrow{color:#166534;background:#dcfce7}
-#selfCheck h3{margin:8px 0 4px;font-size:21px;color:#1f2937}
-.sc-sub{margin:0 0 12px;color:#4b5563;font-size:14px;line-height:1.5}
-#actionProgress{position:sticky;top:8px;z-index:5;display:block!important;margin:0 0 6px;color:inherit}
-.sc-status{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;box-shadow:0 2px 8px rgba(16,24,40,.06)}
-.sc-status.ok{background:#f0fdf4;border-color:#86efac;color:#166534}
-.sc-icon{font-size:24px;line-height:1}
-.sc-msg{display:grid;gap:2px;flex:1}.sc-msg b{font-size:17px}.sc-msg span{font-size:13px;opacity:.9}
-.sc-next{border:0;border-radius:10px;padding:9px 12px;font-weight:700;background:#ea580c;color:#fff;cursor:pointer;white-space:nowrap;width:auto!important;min-height:0!important}
-.sc-bar{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-top:8px}
-.sc-bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a);transition:width .3s}#selfCheck.is-done .sc-bar i{background:#16a34a}
+#selfCheck h3{margin:8px 0 2px;font-size:21px;color:#1f2937;border:0;padding:0}
+.sc-counter{flex:none;font-size:20px;font-weight:800;color:#1d4f73;background:#f1f6fa;border:1px solid #d6e4ee;border-radius:12px;padding:6px 12px;white-space:nowrap}
+#selfCheck.is-done .sc-counter{color:#15803d;background:#dcfce7;border-color:#86efac}
+.sc-sub{margin:6px 0 10px;color:#4b5563;font-size:14px;line-height:1.5}
+.sc-bar{height:6px;border-radius:999px;background:#e5edf3;overflow:hidden;margin:0 0 12px}
+.sc-bar i{display:block;height:100%;width:0;background:#2f80c0;transition:width .3s}
+#selfCheck.is-done .sc-bar i{background:#16a34a}
+#actionProgress{display:block!important;margin:0;color:inherit}
+.sc-done{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 12px;border-radius:14px;background:#16a34a;color:#fff}
+.sc-done>span{font-size:26px;line-height:1}
+.sc-done div{display:grid;gap:2px}.sc-done b{font-size:19px}.sc-done div span{font-size:13px;opacity:.95}
+.sc-print-note{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sc-group{border:1px solid #e5e7eb!important;background:#fff}
 .sc-group h4{display:flex;align-items:center;gap:8px;color:#1f2937!important}
 .sc-badge{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;color:#fff;background:#dc2626}
@@ -189,10 +194,30 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
 .sc-item.is-done .sc-num::after{content:'✓';font-size:18px}
 .sc-item.is-done .sc-why{color:#15803d}
 .sc-item:has(input:focus-visible){outline:3px solid #2563eb;outline-offset:2px}
-.sc-flash{animation:scflash 1.2s ease 2}
-@keyframes scflash{50%{box-shadow:0 0 0 4px #fdba74;background:#fff7ed}}
-@media print{#actionProgress{position:static}.sc-next{display:none}#selfCheck,#selfCheck *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-@media (max-width:640px){.sc-item{font-size:15px!important}#selfCheck{padding:12px}.sc-msg b{font-size:15px}}
+/* 결과 요약 아래 진행 칩 */
+.sc-jump{display:flex;align-items:center;gap:8px;margin-top:12px;padding:11px 14px;border-radius:12px;border:1.5px solid #cfdde8;background:#f6fafd;color:#1d4f73;font-weight:700;font-size:15px;text-decoration:none}
+.sc-jump b{font-size:16px}.sc-jump .sc-go{margin-left:auto;font-size:13px;color:#2f80c0}
+.sc-jump.is-done{background:#dcfce7;border-color:#86efac;color:#166534}
+/* 휴대폰: 떠 있는 칩 */
+.sc-float{display:none}
+@media (max-width:760px){
+ .sc-float{display:block;position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;padding:10px 14px;border-radius:999px;background:#1d4f73;color:#fff;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(16,24,40,.25);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+ .sc-float.is-away{opacity:1;transform:none;pointer-events:auto}
+ .sc-float.is-done{background:#16a34a}
+ .sc-float[hidden]{display:none!important}
+ .sc-item{font-size:15px!important}#selfCheck{padding:13px}.sc-counter{font-size:17px;padding:5px 10px}#selfCheck h3{font-size:19px}
+ /* 당일 시간대별 기상: 좌우로 밀지 않고 지역별 카드(3×2)로 */
+ #result .timeline-wrap .table-scroll{overflow:visible!important;border:0!important;background:transparent!important}
+ #result .timeline-wrap table{display:block!important;min-width:0!important;width:100%!important}
+ #result .timeline-wrap thead{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+ #result .timeline-wrap tbody{display:grid!important;gap:12px}
+ #result .timeline-wrap #timelineRows tr{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:1px solid #d7e3ec;border-radius:16px;padding:10px;background:#fff}
+ #result .timeline-wrap #timelineRows td{display:block!important;position:static!important;width:auto!important;min-width:0!important;max-width:none!important;border:0!important;box-shadow:none!important;padding:8px 4px!important;border-radius:10px;background:#f4f8fb!important;text-align:center!important;font-size:15px!important;line-height:1.35}
+ #result .timeline-wrap #timelineRows td:first-child{grid-column:1/-1;text-align:left!important;background:#e8f1f7!important;font-weight:700;padding:8px 10px!important}
+ #result .timeline-wrap #timelineRows td:not(:first-child):before{content:attr(data-label);display:block;font-size:12px;font-weight:800;color:#1d4f73;margin-bottom:2px}
+ #result .timeline-wrap #timelineRows td .hint,#result .timeline-wrap #timelineRows td small{font-size:11.5px!important;font-weight:500}
+}
+@media print{.sc-float,.sc-jump .sc-go{display:none!important}.sc-print-note{display:block;font-size:12px;color:#b42318;margin:0 0 8px}#selfCheck,#selfCheck *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -236,6 +261,7 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
         <div class="stat"><div class="name">사고위험 참고구간</div><div id="riskCount" class="value">-</div></div>
         <div class="stat"><div class="name">기상위험</div><div id="weatherRisk" class="value">-</div></div>
       </div>
+      <a id="scJump" class="sc-jump" href="#selfCheck"></a>
     </div>
 <div class="card">
       <b class="section-heading section-weather">출장 기상요약</b>
@@ -271,7 +297,7 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
     </div>
 <div class="card">
       <b class="section-heading section-action">종합판정 상세</b>
-      <div id="gradeExplain" style="margin-top:10px;line-height:1.7"></div><div id="coverage" class="hint" role="status"></div><section id="selfCheck" aria-labelledby="selfCheckTitle"><span class="sc-eyebrow">출발 전 자가점검</span><h3 id="selfCheckTitle">출발 전 예방조치 확인</h3><p class="sc-sub">항목을 하나씩 실제로 확인하면서 눌러 체크하세요. 모두 체크하면 ‘출발 준비 완료’로 바뀝니다.</p><div id="actionProgress" role="status" aria-live="polite"></div><div id="actionsList"></div></section><div class="hint">이 점검은 이동경로 참고용이며 현장 작업 위험성평가 및 출발 승인 절차를 대체하지 않습니다. 운전 중 조작하지 마세요.</div><button type="button" class="secondary print-button" onclick="window.print()">점검 결과 인쇄 / PDF 저장</button>
+      <div id="gradeExplain" style="margin-top:10px;line-height:1.7"></div><div id="coverage" class="hint" role="status"></div><section id="selfCheck" aria-labelledby="selfCheckTitle"><div class="sc-top"><div><span class="sc-eyebrow">출발 전 자가점검</span><h3 id="selfCheckTitle">출발 전 예방조치 확인</h3></div><span id="scCounter" class="sc-counter" aria-hidden="true">0 / 0</span></div><p class="sc-sub">실제로 확인한 항목을 눌러 체크하세요. 모두 체크하면 ‘출발 준비 완료’로 표시됩니다.</p><div class="sc-bar" aria-hidden="true"><i id="scBar"></i></div><div id="actionProgress" role="status" aria-live="polite"></div><div id="actionsList"></div></section><div class="hint">이 점검은 이동경로 참고용이며 현장 작업 위험성평가 및 출발 승인 절차를 대체하지 않습니다. 운전 중 조작하지 마세요.</div><button type="button" class="secondary print-button" onclick="window.print()">점검 결과 인쇄 / PDF 저장</button>
     </div>
 <div class="card" style="opacity:.94">
       <details>
@@ -1292,27 +1318,38 @@ const reasons=[];
 }
 
 function renderActions(groups){
- // v61.3: 출발 전 자가점검 — 큰 체크 카드, 필수/추가 구분, 추가 사유 표시, 진행 상태 고정 표시
+ // v61.3: 출발 전 자가점검 — 진행은 조용히(카운터·얇은 막대), 완료는 크게(초록 배너)
  const root=$('actionsList'); let idx=0, doneAt=null;
  const item=(a,kind)=>{const [t,why]=Array.isArray(a)?a:[a,''];idx++;
    return `<label class="action-check sc-item sc-${kind}"><input type="checkbox" class="safety-check"><span class="sc-num" aria-hidden="true">${idx}</span><span class="sc-text">${esc(t)}${why?`<small class="sc-why">사유: ${esc(why)}</small>`:''}</span></label>`;};
  root.innerHTML=groups.map(([title,items],gi)=>{const kind=gi===0?'must':'extra';
    return `<section class="action-group sc-group sc-group-${kind}"><h4><span class="sc-badge">${gi===0?'필수':'추가'}</span>${esc(title)}<span class="sc-count"></span></h4>${items.map(a=>item(a,kind)).join('')}</section>`;}).join('');
+ const jump=e=>{e.preventDefault();$('selfCheck').scrollIntoView({behavior:'smooth',block:'start'});};
+ if($('scJump'))$('scJump').onclick=jump;
+ if($('scFloat'))$('scFloat').onclick=jump;
  function update(){
-  const all=[...root.querySelectorAll('.safety-check')],n=all.filter(x=>x.checked).length,left=all.length-n,done=all.length>0&&left===0,pct=all.length?Math.round(n/all.length*100):0;
+  const all=[...root.querySelectorAll('.safety-check')],n=all.filter(x=>x.checked).length,total=all.length,done=total>0&&n===total,pct=total?Math.round(n/total*100):0;
   all.forEach(x=>x.closest('.sc-item').classList.toggle('is-done',x.checked));
   root.querySelectorAll('.sc-group').forEach(g=>{const c=[...g.querySelectorAll('.safety-check')],k=c.filter(x=>x.checked).length;g.querySelector('.sc-count').textContent=`${k} / ${c.length}`;g.classList.toggle('is-done',k===c.length);});
   if(done&&!doneAt)doneAt=new Date(); if(!done)doneAt=null;
-  $('selfCheck')?.classList.toggle('is-done',done);
-  $('actionProgress').innerHTML=`<div class="sc-status ${done?'ok':'todo'}"><span class="sc-icon" aria-hidden="true">${done?'✅':'⚠️'}</span><div class="sc-msg"><b>${done?'출발 준비 완료':'미완료 · '+left+'개 항목 확인 필요'}</b><span>${done?'모든 항목 확인 · '+esc(dtText(doneAt)):n+' / '+all.length+'개 확인 · '+pct+'%'}</span></div>${done?'':'<button type="button" class="sc-next">다음 항목 ↓</button>'}</div><div class="sc-bar"><i style="width:${pct}%"></i></div>`;
+  $('selfCheck').classList.toggle('is-done',done);
+  $('scCounter').textContent=`${n} / ${total}`;
+  $('scBar').style.width=pct+'%';
+  $('actionProgress').innerHTML=done
+    ?`<div class="sc-done"><span aria-hidden="true">✅</span><div><b>출발 준비 완료</b><span>모든 항목 확인 · ${esc(dtText(doneAt))}</span></div></div>`
+    :`<span class="sc-print-note">자가점검 미완료 (${n} / ${total})</span><span class="sr-only">${n} / ${total}개 확인</span>`;
+  const chip=done?`✅ 자가점검 완료 · ${esc(dtText(doneAt).slice(11))}`:`☑ 출발 전 자가점검 <b>${n} / ${total}</b> <span class="sc-go">바로가기 ↓</span>`;
+  if($('scJump')){$('scJump').innerHTML=chip;$('scJump').classList.toggle('is-done',done);}
+  if($('scFloat')){$('scFloat').innerHTML=done?'✅ 자가점검 완료':`☑ 자가점검 <b>${n}/${total}</b>`;$('scFloat').classList.toggle('is-done',done);}
  }
  root.onchange=update;
- $('actionProgress').onclick=e=>{
-  if(!e.target.closest('.sc-next'))return;
-  const first=root.querySelector('.safety-check:not(:checked)'); if(!first)return;
-  const row=first.closest('.sc-item'); row.scrollIntoView({behavior:'smooth',block:'center'});
-  row.classList.remove('sc-flash'); void row.offsetWidth; row.classList.add('sc-flash'); first.focus({preventScroll:true});
- };
+ // 휴대폰: 자가점검이 화면에 보일 때는 떠 있는 칩을 숨김
+ if($('scFloat')&&'IntersectionObserver' in window){
+  if(window.__scObs)window.__scObs.disconnect();
+  $('scFloat').hidden=false;
+  window.__scObs=new IntersectionObserver(es=>es.forEach(en=>$('scFloat').classList.toggle('is-away',!en.isIntersecting)),{threshold:0.05});
+  window.__scObs.observe($('selfCheck'));
+ }
  update();
 }
 function exactAddressCandidate(p,raw){
@@ -1326,4 +1363,5 @@ async function saveOrigin(){const input=$('origin'),button=$('saveOriginButton')
 function labelTables(){document.querySelectorAll('table').forEach(t=>{const heads=[...t.querySelectorAll('thead th')].map(h=>h.textContent);t.querySelectorAll('tbody tr').forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.label=heads[i]||'';i+=c.colSpan;});});});}
 document.addEventListener('DOMContentLoaded',()=>{setupAddressAutocomplete($('destination'));setupAddressAutocomplete($('origin'));restoreOrigin();$('origin').addEventListener('input',()=>{$('originNote').textContent='수정한 주소는 바로 사용할 수 있습니다. 기본 주소로 유지하려면 저장하세요.';});});
 </script>
+<a id="scFloat" class="sc-float" href="#selfCheck" hidden></a>
 </body></html>
