@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>현장출장 경로 사전 위험점검 · 테스트 v61</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#e4e7ec;--good:#15803d;--warn:#b45309;--bad:#b42318;--brand:#1d4ed8}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1080px;margin:28px auto;padding:0 18px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:18px}
+h1{font-size:28px;margin:0 0 6px}.sub{color:var(--muted);font-size:14px}.badge{font-size:12px;background:#eef4ff;color:#1849a9;border:1px solid #c7d7fe;padding:7px 10px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(16,24,40,.04)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}input,select{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:10px;font-size:14px;background:#fff}
+button{border:0;background:var(--brand);color:#fff;padding:13px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+button.secondary{background:#344054}.actions{display:flex;gap:8px;align-items:end}.full{width:100%}
+.settings summary{cursor:pointer;font-weight:700}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .name{font-size:12px;color:var(--muted)}.stat .value{font-size:20px;font-weight:800;margin-top:5px}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.result-title{display:flex;justify-content:space-between;align-items:center}.grade{font-size:22px;font-weight:900;padding:8px 12px;border-radius:10px;background:#fff7ed;color:#9a3412}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:#475467;background:#f9fafb}
+.log{font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap;background:#101828;color:#d0d5dd;padding:12px;border-radius:10px;max-height:180px;overflow:auto}
+.hidden{display:none}.pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#f2f4f7;color:#344054}
+.waypoint-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.waypoint-row input{flex:1}
+.waypoint-remove{width:38px;height:38px;padding:0;border-radius:9px;background:#667085;font-size:20px;line-height:1}
+.waypoint-add{background:#344054;padding:10px 14px}
+.waypoint-meta{font-size:12px;color:#667085;margin-top:4px}
+.addr-field{position:relative}.addr-suggestions{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:100;background:#fff;border:1px solid #d0d5dd;border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.14);max-height:280px;overflow:auto;display:none}.addr-suggestions.show{display:block}.addr-item{padding:10px 12px;border-bottom:1px solid #eef2f6;cursor:pointer}.addr-item:hover{background:#f2f6ff}.addr-main{font-size:14px;font-weight:700}.addr-sub,.addr-note{font-size:12px;color:#667085;margin-top:3px}.addr-note{padding:10px 12px}.addr-selected{border-color:#7f9cf5!important;background:#f8fbff!important}
+@media(max-width:760px){.grid,.grid3,.status{grid-template-columns:1fr}.hero{display:block}.badge{display:inline-block;margin-top:8px}}
+
+:root{--bg:#edf2f7;--text:#14283d;--brand:#1558a5;--muted:#526579;--line:#dce5ee}body{font-family:system-ui,"Malgun Gothic",sans-serif;line-height:1.55;font-size:16px}.wrap{max-width:1120px;margin:24px auto;padding:0 20px}.hero{background:linear-gradient(125deg,#102c49,#175a83);color:white;padding:28px;border-radius:24px;align-items:center}.hero .sub{color:#dbeaf6}.hero h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.045em;line-height:1.3}.hero .badge{background:#ffffff18;color:white;border-color:#ffffff50;white-space:nowrap}.card{padding:24px;border-radius:20px;min-width:0;box-shadow:0 4px 18px #14283d08}.grid>div,.status>div,.result-title>div{min-width:0}label{font-size:15px}input,select{font-size:16px;min-height:48px;border-radius:12px;min-width:0;color:var(--text)}button{font-size:15px;min-height:44px;border-radius:12px}button:disabled{opacity:.6;cursor:wait}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #6ca9e9;outline-offset:2px}.hint,.sub,.waypoint-meta{font-size:13px;overflow-wrap:anywhere}.origin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.origin-actions button{background:#e9f0f8;color:#17466f;font-size:13px;padding:8px 12px}.stat{background:#f5f8fc;border:0;border-radius:16px;min-width:0}.stat .name{font-size:13px}.stat .value{font-size:clamp(17px,2.3vw,24px);overflow-wrap:anywhere}.grade{white-space:nowrap;font-size:20px}.grade.good{background:#e8f5ec;color:#166534}.grade.bad{background:#fce8e6;color:#a52219}.grade.warn{background:#fff2d9;color:#92400e}.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;border-radius:12px}table{min-width:580px;font-size:14px}th,td{padding:12px;overflow-wrap:anywhere}.addr-item{display:block;width:100%;text-align:left;color:var(--text);border-radius:0;font-weight:400}.addr-field{min-width:0}.addr-suggestions{position:relative;top:auto;margin-top:4px}.action-check{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:400}.action-check input{width:20px;min-height:20px;flex:none;margin-top:3px}.print-button{margin-top:16px}.log{overflow-wrap:anywhere}.waypoint-remove{flex:none}.full{min-height:54px}.card> b{font-size:18px}#coverage{padding:12px;background:#f1f5f9;border-radius:10px}#loading{border-left:4px solid var(--brand)}
+@media(max-width:760px){.wrap{margin:10px auto;padding:0 12px}.hero{padding:20px;border-radius:18px}.card{padding:16px;border-radius:16px}.grid,.grid3{grid-template-columns:minmax(0,1fr)}.status{grid-template-columns:repeat(2,minmax(0,1fr))!important}.status[style*="repeat(3"] .stat:last-child{grid-column:1/-1}.result-title{align-items:flex-start;flex-wrap:wrap}.grade{font-size:18px}.stat{padding:12px}.table-scroll:not(:has(#timelineRows)) table{min-width:0;display:block}.table-scroll:not(:has(#timelineRows)) thead{display:none}.table-scroll:not(:has(#timelineRows)) tbody{display:grid;gap:10px}.table-scroll:not(:has(#timelineRows)) tr{display:block;border:1px solid var(--line);border-radius:12px;padding:8px}.table-scroll:not(:has(#timelineRows)) td{display:grid;grid-template-columns:minmax(85px,32%) minmax(0,1fr);gap:8px;padding:7px;border:0;align-items:start}.table-scroll:not(:has(#timelineRows)) td:before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:600}.table-scroll:not(:has(#timelineRows)) td[colspan]{display:block}.table-scroll:not(:has(#timelineRows)) td[colspan]:before{display:none}#timelineRows td{min-width:90px}.origin-actions button{flex:1}.hero .badge{white-space:normal}}
+@media print{body{background:white}.hero{background:white;color:black;padding:0}.hero .sub{color:black}.hero .badge,.wrap> .card,#loading,.print-button{display:none!important}#result .card{break-inside:avoid;box-shadow:none;padding:10px}.wrap{margin:0;padding:0}.table-scroll{overflow:visible}table{min-width:0;font-size:10px}th,td{padding:4px}.action-check input{appearance:auto}}
+
+/* v4.1 — light, cobalt and teal visual system */
+@media screen {
+:root{--bg:#f3f6fa;--card:#fff;--text:#202d40;--muted:#53657a;--line:#dce5ef;--brand:#245edb;--good:#087b65;--warn:#a85b09;--bad:#b42318}
+body{font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.65;letter-spacing:-.025em;word-break:keep-all}
+.wrap{max-width:1160px;margin:32px auto;padding:0 24px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#f0f6ff 0%,#e4efff 57%,#d9f5f1 100%);color:#183b76;border:1px solid #cbdff6;padding:32px;border-radius:24px;min-height:158px;align-items:flex-start}
+.hero:after{content:"";position:absolute;z-index:-1;right:-55px;bottom:-120px;width:310px;height:260px;border:28px solid #ffffff80;border-radius:48%;transform:rotate(-25deg)}
+.hero h1{font-size:clamp(23px,3vw,32px);font-weight:750;letter-spacing:-.045em;margin:8px 0}.hero .sub{color:#456080;font-size:15px}.hero .badge{background:#fff;color:#2456a9;border-color:#c6d9f5;font-weight:600}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;color:#167b79;display:flex;align-items:center;gap:8px}.eyebrow svg{width:22px;height:22px}
+.card{padding:24px;border-radius:20px;box-shadow:0 5px 22px #23436b09;margin-bottom:16px}.card> b,.result-title b{font-size:20px;font-weight:700;letter-spacing:-.035em}.section-heading{display:flex;align-items:center;gap:10px}.section-heading:before{content:"";width:5px;height:22px;background:#3475e8;border-radius:5px;flex:none}.section-weather:before{background:#138c91}.section-traffic:before{background:#d18a30}.section-action:before{background:#16836d}.section-history:before{background:#7665bc}
+label{font-size:15px;font-weight:650;color:#34465c}input,select,button{font-family:inherit;letter-spacing:inherit}input,select{border-color:#cbd7e5;min-height:50px;background:#fcfdff}input:focus{border-color:#3979e8}button{background:#245edb;font-weight:650}button:hover{filter:brightness(.96)}button.secondary,.waypoint-add{background:#edf3ff;color:#2456ad;border:1px solid #cbdcfb}.origin-actions button{background:#e8f5f3;color:#176c67;border-color:#c1e5df}.waypoint-remove{background:#edf1f6;color:#526579;border:1px solid #d8e1eb;min-width:44px}.full{background:linear-gradient(100deg,#245edb,#367be8);font-size:17px;min-height:56px;box-shadow:0 5px 12px #245edb22}.hint,.waypoint-meta{font-size:13px;color:#53657a}.pill{background:#eaf1fb;color:#375a89;font-size:12px}.stat{background:#edf4ff;border:1px solid #dce8fa;padding:17px}.stat:nth-child(2){background:#f0f3ff;border-color:#e0e5fa}.stat:nth-child(3){background:#f5f2fc;border-color:#e9e2f6}.stat:nth-child(4){background:#eaf7f5;border-color:#d5ede8}.stat .value{font-size:clamp(20px,2.5vw,28px);font-variant-numeric:tabular-nums;line-height:1.3}.stat .name{font-size:13px;font-weight:600;color:#52647a}.stat .value.good{color:var(--good)}.stat .value.warn{color:var(--warn)}.stat .value.bad{color:var(--bad)}th{background:#edf3fb;color:#3d5675;font-weight:650}td{line-height:1.6}#coverage{background:#edf4fb}h3{font-size:18px;color:#176c67}.action-check{padding:13px 0}.action-check input{accent-color:#16836d}.addr-item{background:white;color:var(--text)}.addr-item:hover{background:#edf4ff}.addr-main{font-size:15px}.addr-sub{font-size:13px}.waypoint-row>.addr-field{min-width:0}.result-title>div:first-child{flex:1}.table-scroll{width:100%}.card{overflow-wrap:anywhere}
+@media(max-width:760px){.wrap{margin:12px auto;padding:0 12px}.hero{padding:20px;min-height:0;display:block;border-radius:20px}.hero h1{font-size:23px}.hero .sub{font-size:14px}.hero .badge{margin-top:12px}.card{padding:16px;border-radius:16px}.card>b,.result-title b{font-size:18px}.grid,.grid3{grid-template-columns:minmax(0,1fr)}.status{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stat{padding:12px}.stat .value{font-size:21px}.origin-actions button{min-width:0;white-space:normal}.table-scroll:not(:has(#timelineRows)) td{font-size:14px}.table-scroll:not(:has(#timelineRows)) td:before{font-size:13px}.full{font-size:16px}.hero:after{opacity:.6}}
+@media(max-width:350px){.status{grid-template-columns:minmax(0,1fr)!important}.origin-actions{flex-direction:column}.origin-actions button{width:100%}}
+}
+
+/* v4.5 presentation only */
+@media screen {
+:root{--bg:#f3f7f8;--text:#172c36;--muted:#526773;--line:#d7e3e8;--brand:#1769c5;--good:#08765f;--warn:#995000;--bad:#b42318}
+body{font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.65;letter-spacing:-.018em;background:var(--bg)}
+.wrap{max-width:1080px;margin:30px auto;padding:0 24px}.hero{display:block;min-height:190px;padding:32px 36px;border-radius:30px;background:linear-gradient(115deg,#eaf4ff 0%,#f0f9fb 58%,#d9f2e9 100%);border:1px solid #cddfe5;color:#183746}.hero:after{width:340px;height:220px;right:-65px;bottom:-115px;border:35px solid #ffffffa0;transform:rotate(-32deg)}.hero h1{font-size:clamp(24px,3.2vw,34px);font-weight:750;line-height:1.32;letter-spacing:-.045em}.hero .sub{font-size:16px;color:#46616d}.eyebrow{color:#08766c;letter-spacing:.13em}.hero .badge{display:inline-block;margin-top:14px;background:#ffffffb0;color:#36596b;border-color:#cbdfe6;font-size:12px;white-space:normal}
+.card{border-radius:24px;padding:26px 28px;margin-bottom:18px;box-shadow:0 4px 20px #18374608}.card> b,.result-title b{font-size:21px;color:#183746}.section-heading:before{width:6px;height:24px;background:#1769c5}.section-weather:before{background:#08766c}.section-traffic:before{background:#62758a}.section-action:before{background:#08765f}.grid{gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}label{font-size:16px;color:#263f4c}input,select{font-size:16px;min-height:52px;border:1px solid #bdcfd8;border-radius:14px;background:#fbfdfe;padding:12px 14px}input:focus{border-color:#1769c5}button{font-size:15px;border-radius:14px;min-height:46px}.full{background:#1769c5;min-height:58px;font-size:17px;box-shadow:0 5px 12px #1769c520}.origin-actions button{background:#e5f3ef;color:#086b58;border-color:#bedfd5}.waypoint-add{background:#edf5fc;color:#175a9e;border-color:#c8ddec}.waypoint-remove{background:#edf2f4;color:#405a68}.hint,.waypoint-meta{font-size:14px;color:#526773;line-height:1.65}.pill{font-size:12px;background:#eaf0f3;color:#405a68}.status{gap:12px}.stat{border-radius:19px;padding:18px;background:#edf5fc;border-color:#d4e4f2}.stat:nth-child(2){background:#eef3f6;border-color:#dce5eb}.stat:nth-child(3){background:#f2eff8;border-color:#e2daef}.stat:nth-child(4){background:#e8f5ef;border-color:#d2e9df}.stat .name{font-size:14px;color:#415b69}.stat .value{font-size:clamp(21px,2.7vw,30px);font-weight:750}.grade{border-radius:999px;white-space:normal}.table-scroll{border-radius:14px}th{background:#edf3f5;color:#304d5c}td,th{font-size:14px;padding:13px}#coverage{background:#edf3f5;border:1px solid #d7e3e8;border-radius:14px}.action-check{font-size:16px;padding:14px 0}.action-check input{width:22px;height:22px}.addr-suggestions{max-height:320px;border-radius:14px}.addr-item{min-height:48px}.addr-main{font-size:16px}.addr-sub{font-size:14px}.log{font-size:13px}summary{cursor:pointer}#departureTime{max-width:100%}#loading{color:#175a9e;background:#f0f7ff}.result-title{gap:12px}
+@media(max-width:760px){.wrap{margin:12px auto;padding:0 12px}.hero{padding:23px 20px;border-radius:24px;min-height:0}.hero h1{font-size:25px}.hero .sub{font-size:14px}.card{padding:18px 16px;border-radius:20px;margin-bottom:12px}.grid,.grid3{grid-template-columns:minmax(0,1fr);gap:18px}.card>b,.result-title b{font-size:19px}.status{gap:9px}.stat{padding:13px;border-radius:15px}.stat .name{font-size:13px}.stat .value{font-size:23px}.origin-actions button{flex:0 1 auto}.full{font-size:16px}.table-scroll:not(:has(#timelineRows)) td{font-size:14px}.table-scroll:not(:has(#timelineRows)) td:before{font-size:13px}.waypoint-row{align-items:flex-start}.waypoint-remove{height:52px}.hint{font-size:13px}}
+@media(max-width:350px){.hero h1{font-size:22px}.status{grid-template-columns:1fr!important}.card{padding:15px 12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+}
+@media print{.wrap>details.card{display:none!important}.hero:after{display:none}#result .card{break-inside:auto}#result tr{break-inside:avoid}#result .table-scroll{overflow:visible}#result table{min-width:0;width:100%}}
+
+/* v4.6 — result hierarchy and weather readability */
+@media screen {
+body{font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.015em;line-height:1.7}
+#result .card{padding:28px;border-radius:26px;border-color:#d4e2eb;box-shadow:0 8px 24px #24445e0c;margin-bottom:22px}
+#result .section-heading{font-size:23px;font-weight:800;letter-spacing:-.04em;padding:15px 18px;margin:-28px -28px 20px;background:linear-gradient(105deg,#e8f1ff,#f7fbff);border-radius:25px 25px 0 0;border-bottom:1px solid #d7e5f5;color:#174b85}
+#result .section-weather{background:linear-gradient(105deg,#dff4f2,#f3fbfa);color:#075e66;border-color:#cce7e5}
+#result .section-traffic{background:linear-gradient(105deg,#e9effa,#f8faff);color:#344f80}
+#result .section-action{background:linear-gradient(105deg,#e3f3eb,#f7fcf9);color:#14624c}
+.weather-sub{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#12566b;letter-spacing:-.035em;margin:28px 0 12px;padding:12px 15px;background:#edf7fa;border-left:4px solid #168b9b;border-radius:4px 16px 16px 4px;line-height:1.4}
+.weather-sub span{color:#08798a;font-size:23px;flex:none}
+#weatherSummary,#gradeExplain{background:#f5fafb;border:1px solid #d8e8ed;border-radius:18px;padding:18px;font-size:16px}
+#weatherMeta,#itsStatus{font-size:14px;line-height:1.75;padding:10px 12px;background:#f5f8fc;border-radius:12px}
+#result .table-scroll{border:1px solid #d7e3ec;border-radius:16px;margin-top:12px;background:white}
+#result table{margin-top:0!important;font-size:15px;font-variant-numeric:tabular-nums}
+#result th{background:#e9f1f8;color:#254b68;font-weight:750;font-size:14px;padding:14px 12px}
+#result td{padding:15px 12px;font-size:15px;line-height:1.65;vertical-align:top}
+#result tbody tr:nth-child(even){background:#f8fafc}
+#result td .hint{font-size:13px;color:#526773;line-height:1.55}
+#result td.good{color:#08765f;background:#eef8f3}#result td.warn{color:#b42318;background:#fff0ef}#result td.bad{color:#a52219;background:#fff0ef}
+.timeline-wrap{min-width:0}.timeline-wrap .table-scroll{overflow-x:auto;position:relative}
+#timelineHead th{min-width:125px;text-align:center;background:#e1eff5;color:#18556c;white-space:nowrap}
+#timelineHead th:first-child,#timelineRows td:first-child{position:sticky;left:0;z-index:1;background:#edf5f8;text-align:left;min-width:155px;max-width:185px;box-shadow:2px 0 0 #d5e3eb}
+#timelineRows td:not(:first-child){min-width:125px;text-align:center;font-size:17px;font-weight:700;white-space:normal}
+#timelineRows td .hint{font-weight:400;display:inline-block;margin-top:5px}
+#weatherRows td:nth-child(2){font-weight:700;color:#185b85}
+#result h3:not(.weather-sub){font-size:20px;color:#14624c;margin:24px 0 12px;padding-bottom:10px;border-bottom:2px solid #cce5da}
+#result details summary{font-size:19px;color:#344f80;line-height:1.6}
+#result .action-check{background:#f6faf8;border:1px solid #dcebe3;border-radius:12px;margin:8px 0;padding:12px;font-size:16px}
+#result .print-button{background:#1769c5;min-height:50px}
+/* Keep headers visible on narrow screens; avoid unlabeled stacked cells. */
+@media(max-width:760px){#result .card{padding:17px;border-radius:20px;margin-bottom:16px}#result .section-heading{margin:-17px -17px 16px;padding:13px 15px;border-radius:19px 19px 0 0;font-size:20px}.weather-sub{font-size:18px;margin-top:23px;padding:11px 12px}#result .table-scroll:not(:has(#timelineRows)) table{display:table;min-width:620px}#result .table-scroll:not(:has(#timelineRows)) thead{display:table-header-group}#result .table-scroll:not(:has(#timelineRows)) tbody{display:table-row-group}#result .table-scroll:not(:has(#timelineRows)) tr{display:table-row;border:0;padding:0}#result .table-scroll:not(:has(#timelineRows)) td{display:table-cell;padding:12px 10px;border-bottom:1px solid #dce5ee}#result .table-scroll:not(:has(#timelineRows)) td:before{display:none}#result .table-scroll:not(:has(#timelineRows)) td[colspan]{display:table-cell}#timelineHead th:first-child,#timelineRows td:first-child{min-width:105px;max-width:120px}#timelineHead th,#timelineRows td:not(:first-child){min-width:115px}#weatherSummary,#gradeExplain{padding:13px;font-size:15px}#result .print-button{width:100%}}
+}
+
+/* v5.0 typography and visual hierarchy */
+@media screen {
+:root{--bg:#edf3f6;--text:#344454;--muted:#526776;--brand:#176b87;--line:#d6e3ea;--warn:#945509;--bad:#ad2935;--good:#08705c;--heading:"Pretendard Variable",Pretendard,"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;--numbers:"Pretendard Variable","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;font-weight:450;line-height:1.7;color:var(--text);background:radial-gradient(ellipse at top right,#dcefeb 0,transparent 38%),var(--bg)}
+.wrap{max-width:1240px;margin:34px auto;padding:0 28px}.hero{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(120deg,#173f65,#176b87 62%,#087f6b);color:white;border:0;padding:38px 40px;min-height:220px;border-radius:32px;box-shadow:0 14px 32px #173f6520}.hero:after{z-index:-1;width:480px;height:280px;right:-100px;bottom:-160px;border:28px solid #ffffff28;transform:rotate(-28deg)}.hero:before{content:"";position:absolute;z-index:-1;right:-80px;top:10px;width:420px;height:220px;border:2px solid #a5e3dc65;border-radius:50%;transform:rotate(-28deg)}.hero h1{font-family:var(--heading);font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.045em;color:#fff;line-height:1.3}.hero .sub{color:#e0f3f4;font-size:17px}.eyebrow{color:#a7eee0;font-weight:800;letter-spacing:.16em}.hero .badge{color:#fff;background:#ffffff18;border-color:#ffffff55}
+.card{border-radius:26px;padding:30px;margin-bottom:24px;box-shadow:0 8px 28px #173f650b}.card> b,.result-title b{font-family:var(--heading);font-weight:800;color:#173f65;font-size:26px;letter-spacing:-.035em}.wrap>.card:nth-child(2){background:#fff!important;padding:20px 28px!important;margin-bottom:10px}.wrap>.card:nth-child(2) .section-heading{color:#176b87}.grid{gap:24px}label{font-weight:700;color:#173f65;font-size:16px}input,select{font-family:inherit;font-weight:500;color:#344454;border-color:#b8cbd6;min-height:54px}input::placeholder{color:#627786}.full{background:linear-gradient(105deg,#235fa3,#176b87);font-weight:800;font-size:18px;min-height:60px;border-radius:17px}.origin-actions button{color:#086754}.hint,.waypoint-meta{color:#526776;font-size:14px}.addr-main{color:#173f65;font-weight:700}.addr-sub{color:#526776}
+#result .card{padding:30px;border-radius:28px;margin-bottom:26px}.result-title b{font-size:28px}.result-title .sub{font-size:15px;color:#526776}.stat .name{font-weight:650;color:#42596b}.stat .value{font-family:var(--numbers);font-size:clamp(22px,2.8vw,34px);font-weight:800;letter-spacing:-.035em;color:#235fa3}.stat:nth-child(2) .value{color:#176b87}.stat:nth-child(3) .value{color:#65558f}.stat .value.good{color:var(--good)}.stat .value.warn{color:var(--warn)}.stat .value.bad{color:var(--bad)}
+#result .section-heading{display:flex;align-items:center;font-family:var(--heading);font-size:26px;font-weight:800;margin:-30px -30px 22px;padding:20px 24px;border-radius:27px 27px 0 0;color:#235fa3;background:linear-gradient(110deg,#e8f1fb,#f9fcff)}#result .section-weather{color:#176b87;background:linear-gradient(110deg,#dceff4,#f7fcfd)}#result .section-traffic{color:#345e9b;background:linear-gradient(110deg,#e7eefb,#fafcff)}#result .section-action{color:#08705c;background:linear-gradient(110deg,#dff2e9,#f8fcfa)}
+.weather-sub{font-family:var(--heading);font-size:23px;font-weight:800;letter-spacing:-.025em;color:#176b87;background:#eaf5f9;border-left:5px solid #3295a2;padding:15px 18px;border-radius:5px 20px 20px 5px;margin-top:32px}.weather-sub span{font-family:var(--numbers);font-size:27px;color:#176b87}.weather-sub:nth-of-type(2){color:#356d5c;background:#eaf5ef;border-left-color:#42977d}.weather-sub:nth-of-type(2) span{color:#356d5c}
+#result th{color:#173f65;font-weight:750;font-size:15px}#result td{font-size:16px;color:#344454}#result td.good{color:var(--good)}#result td.warn{color:var(--warn)}#result td.bad{color:var(--bad)}#weatherRows td:nth-child(2),#weatherRows td:nth-child(4),#weatherRows td:nth-child(6){font-family:var(--numbers);font-weight:750;color:#235fa3;font-size:17px}#timelineHead th{color:#235fa3}#timelineRows td:not(:first-child){font-family:var(--numbers);font-size:18px}#result details summary{color:#65558f;font-family:var(--heading);font-weight:800;font-size:21px}#result h3:not(.weather-sub){color:#08705c;font-family:var(--heading);font-size:23px;font-weight:800}#result .action-check{border-radius:16px;padding:16px;color:#344454}#result .print-button{background:#176b87;color:white}#result .table-scroll:focus-visible{outline:3px solid #235fa3;outline-offset:3px}.wrap>details.card{box-shadow:none;background:#f7fafb}.wrap>details.card summary{color:#526776;font-size:14px}
+@media(max-width:760px){.wrap{margin:12px auto;padding:0 12px}.hero{padding:25px 20px;min-height:0;border-radius:24px}.hero h1{font-size:27px}.hero .sub{font-size:15px}.card,#result .card{padding:18px;border-radius:21px;margin-bottom:17px}.wrap>.card:nth-child(2){padding:15px 18px!important}.card>b,.result-title b{font-size:21px}#result .section-heading{margin:-18px -18px 18px;padding:15px 16px;border-radius:20px 20px 0 0;font-size:22px}.weather-sub{font-size:19px;padding:12px;margin-top:24px}.weather-sub span{font-size:23px}.stat .value{font-size:24px}#result td{font-size:15px}#result h3:not(.weather-sub){font-size:20px}.hint{font-size:13px}}
+}
+
+#result .table-scroll:has(#weatherRows) table{table-layout:fixed;min-width:850px;width:100%}#result .table-scroll:has(#weatherRows) th{white-space:nowrap;word-break:keep-all;overflow-wrap:normal;padding:12px 8px}#result .table-scroll:has(#weatherRows) td{padding:12px 8px;word-break:keep-all;overflow-wrap:normal}#result .table-scroll:has(#weatherRows) th:first-child{width:145px}#result .table-scroll:has(#weatherRows) th:nth-child(2){width:125px}#result .table-scroll:has(#weatherRows) th:nth-child(8){width:145px}#result #weatherRows td:first-child,#result #timelineRows td:first-child{min-width:0;max-width:145px;width:145px}#result #timelineHead th:first-child{min-width:145px;max-width:145px;width:145px}#result .result-address{display:inline-block;font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:normal}#result .result-address span{display:block}#result #timelineHead th{white-space:nowrap} @media print{#result .table-scroll:has(#weatherRows) table{min-width:0;table-layout:auto}#result .table-scroll:has(#weatherRows) th,#result .table-scroll:has(#weatherRows) td{font-size:10px;padding:4px}#result .result-address{font-size:11px}}
+
+.grade.unknown{background:#edf1f5!important;color:#52667c!important}.grade.bad{background:#a31326!important;color:white!important}.grade.warn{background:#fff0ee!important;color:#b42318!important}.grade.good{background:#eaf6ef!important;color:#187544!important}
+.action-group{border:1px solid #dcebe3;border-radius:14px;padding:12px;margin:12px 0;break-inside:avoid}.action-group h4{margin:0 0 10px;color:#08705c;font-size:17px}.action-check input{width:20px!important;height:20px!important;min-height:20px!important;flex:none}.action-check{display:flex!important;align-items:flex-start;gap:10px}#actionProgress{display:grid;gap:6px;color:#08705c}#actionProgress progress{width:100%;accent-color:#08705c}@media print{.action-group{break-inside:auto}.action-check{break-inside:avoid}#result .card:has(#actionsList){break-inside:auto}.grade{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<style>
+:root{--warn:#b42318}.warn,.grade.warn,#result td.warn,#result .stat .value.warn{color:#b42318!important;font-weight:800}#result td.warn,.grade.warn{background:#fff0ef!important}.grade.bad{background:#a61b29!important;color:white!important}.result-address,#result td .result-address{font-size:17px;font-weight:650;color:#173f65;line-height:1.6;overflow-wrap:anywhere}#routeText{font-size:18px;font-weight:650;color:#173f65;line-height:1.7}.addr-field input,.addr-main{font-size:18px;font-weight:650}.addr-sub{font-size:15px}#timelineRows td:first-child{min-width:180px;max-width:260px;white-space:normal}#weatherRows td:first-child{min-width:190px}@media(max-width:760px){.result-address,#result td .result-address{font-size:16px}#routeText{font-size:17px}#timelineRows td:first-child{min-width:145px;max-width:175px}}
+
+.grade.unknown{background:#edf1f5!important;color:#52667c!important}.grade.bad{background:#a31326!important;color:white!important}.grade.warn{background:#fff0ee!important;color:#b42318!important}.grade.good{background:#eaf6ef!important;color:#187544!important}
+.action-group{border:1px solid #dcebe3;border-radius:14px;padding:12px;margin:12px 0;break-inside:avoid}.action-group h4{margin:0 0 10px;color:#08705c;font-size:17px}.action-check input{width:20px!important;height:20px!important;min-height:20px!important;flex:none}.action-check{display:flex!important;align-items:flex-start;gap:10px}#actionProgress{display:grid;gap:6px;color:#08705c}#actionProgress progress{width:100%;accent-color:#08705c}@media print{.action-group{break-inside:auto}.action-check{break-inside:avoid}#result .card:has(#actionsList){break-inside:auto}.grade{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style><style id="responsive-v54">
+@media screen {
+#result .table-scroll {max-width:100%;min-width:0;overflow-x:auto}
+#result .table-scroll th {white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+#result .table-scroll:has(#weatherRows) table {table-layout:auto;min-width:850px}
+#result .table-scroll:has(#weatherRows) th:first-child,#result #weatherRows td:first-child {width:145px;min-width:130px;max-width:165px}
+#result .table-scroll:has(#weatherRows) th:nth-child(8){width:145px}
+#result .result-address span {overflow-wrap:anywhere;word-break:keep-all}
+#result #timelineHead th:first-child,#result #timelineRows td:first-child {width:145px;min-width:145px;max-width:145px}
+#result #timelineRows td:not(:first-child){min-width:115px}
+}
+@media screen and (max-width:900px){
+#result .table-scroll:not(:has(#timelineRows)){overflow:visible;border:0;background:transparent}
+#result .table-scroll:not(:has(#timelineRows)) table{display:block;min-width:0;width:100%;table-layout:auto}
+#result .table-scroll:not(:has(#timelineRows)) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#result .table-scroll:not(:has(#timelineRows)) tbody{display:grid;gap:12px}
+#result .table-scroll:not(:has(#timelineRows)) tr{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid #d7e3ec;border-radius:18px;padding:12px;background:white;min-width:0}
+#result .table-scroll:not(:has(#timelineRows)) td{display:grid;grid-template-columns:minmax(90px,34%) minmax(0,1fr);gap:8px;padding:10px 6px;border:0;border-bottom:1px solid #edf2f5;min-width:0;max-width:none;width:auto;overflow-wrap:anywhere;word-break:keep-all;font-size:15px;align-items:start}
+#result .table-scroll:not(:has(#timelineRows)) td:before{display:block;content:attr(data-label);font-size:13px;font-weight:700;color:#526b79;white-space:nowrap}
+#result .table-scroll:not(:has(#timelineRows)) td:last-child{border-bottom:0}
+#result .table-scroll:not(:has(#timelineRows)) td[colspan]{display:block;grid-column:1/-1}
+#result .table-scroll:not(:has(#timelineRows)) td[colspan]:before{display:none}
+#result .table-scroll:has(#weatherRows) tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#result .table-scroll:has(#weatherRows) td{display:block;background:#f3f8fb;border-radius:12px;padding:10px;line-height:1.5;border:0}
+#result .table-scroll:has(#weatherRows) td:before{margin-bottom:5px}
+#result #weatherRows td:first-child{grid-column:1/-1;width:auto;min-width:0;max-width:none;background:#edf5f8;font-size:17px}
+#result #weatherRows td:nth-child(2),#result #weatherRows td:last-child{grid-column:1/-1}
+#result #weatherRows td.warn{background:#fff0ef!important}
+#result .result-address{font-size:16px}
+#result #timelineHead th:first-child,#result #timelineRows td:first-child{width:108px;min-width:108px;max-width:108px}
+#result #timelineRows td:first-child .result-address{font-size:14px}
+#result #timelineHead th,#result #timelineRows td:not(:first-child){min-width:100px}
+#result .timeline-wrap .table-scroll{overflow-x:auto}
+#result .weather-sub{word-break:keep-all;overflow-wrap:normal}
+#result .action-check{min-width:0;overflow-wrap:anywhere}
+}
+@media screen and (max-width:400px){.wrap{padding:0 8px}#result .card{padding:14px}#result .section-heading{margin:-14px -14px 14px}#result .table-scroll:not(:has(#timelineRows)) tr{padding:9px}#result .table-scroll:not(:has(#timelineRows)) td{font-size:14px}#result .table-scroll:not(:has(#timelineRows)) td:before{font-size:12px}}
+
+.grade.unknown{background:#edf1f5!important;color:#52667c!important}.grade.bad{background:#a31326!important;color:white!important}.grade.warn{background:#fff0ee!important;color:#b42318!important}.grade.good{background:#eaf6ef!important;color:#187544!important}
+.action-group{border:1px solid #dcebe3;border-radius:14px;padding:12px;margin:12px 0;break-inside:avoid}.action-group h4{margin:0 0 10px;color:#08705c;font-size:17px}.action-check input{width:20px!important;height:20px!important;min-height:20px!important;flex:none}.action-check{display:flex!important;align-items:flex-start;gap:10px}#actionProgress{display:grid;gap:6px;color:#08705c}#actionProgress progress{width:100%;accent-color:#08705c}@media print{.action-group{break-inside:auto}.action-check{break-inside:avoid}#result .card:has(#actionsList){break-inside:auto}.grade{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<style id="selfcheck-v61-3">
+#selfCheck{margin:18px 0 12px;border:2px solid #f2c94c;background:linear-gradient(180deg,#fffbeb,#fff 150px);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(180,83,9,.10)}
+#selfCheck.is-done{border-color:#16a34a;background:linear-gradient(180deg,#ecfdf3,#fff 150px);box-shadow:0 6px 18px rgba(22,163,74,.12)}
+.sc-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;color:#92400e;background:#fef3c7;border-radius:999px;padding:3px 10px}
+#selfCheck.is-done .sc-eyebrow{color:#166534;background:#dcfce7}
+#selfCheck h3{margin:8px 0 4px;font-size:21px;color:#1f2937}
+.sc-sub{margin:0 0 12px;color:#4b5563;font-size:14px;line-height:1.5}
+#actionProgress{position:sticky;top:8px;z-index:5;display:block!important;margin:0 0 6px;color:inherit}
+.sc-status{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.sc-status.ok{background:#f0fdf4;border-color:#86efac;color:#166534}
+.sc-icon{font-size:24px;line-height:1}
+.sc-msg{display:grid;gap:2px;flex:1}.sc-msg b{font-size:17px}.sc-msg span{font-size:13px;opacity:.9}
+.sc-next{border:0;border-radius:10px;padding:9px 12px;font-weight:700;background:#ea580c;color:#fff;cursor:pointer;white-space:nowrap;width:auto!important;min-height:0!important}
+.sc-bar{height:10px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-top:8px}
+.sc-bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a);transition:width .3s}#selfCheck.is-done .sc-bar i{background:#16a34a}
+.sc-group{border:1px solid #e5e7eb!important;background:#fff}
+.sc-group h4{display:flex;align-items:center;gap:8px;color:#1f2937!important}
+.sc-badge{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;color:#fff;background:#dc2626}
+.sc-group-extra .sc-badge{background:#d97706}
+.sc-count{margin-left:auto;font-size:13px;color:#6b7280;font-weight:700}
+.sc-group.is-done .sc-count{color:#16a34a}
+.sc-item{position:relative;display:flex!important;align-items:center!important;gap:12px!important;min-height:56px;padding:12px 14px;margin:8px 0;border:1.5px solid #d1d5db!important;border-radius:12px!important;background:#fff!important;cursor:pointer;font-size:16px!important;font-weight:600!important;color:#1f2937!important;transition:background .15s,border-color .15s}
+.sc-item:hover{border-color:#93c5fd!important;background:#eff6ff!important}
+.sc-item input{position:absolute!important;opacity:0;width:1px!important;height:1px!important;min-height:0!important;margin:0!important}
+.sc-num{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid #9ca3af;display:grid;place-items:center;font-size:14px;font-weight:800;color:#6b7280;background:#fff}
+.sc-text{flex:1;display:grid;gap:3px;line-height:1.4}
+.sc-why{font-size:12.5px;font-weight:600;color:#b45309}
+.sc-item.is-done{background:#dcfce7!important;border-color:#4ade80!important;color:#14532d!important}
+.sc-item.is-done .sc-num{background:#16a34a;border-color:#16a34a;color:#fff;font-size:0}
+.sc-item.is-done .sc-num::after{content:'✓';font-size:18px}
+.sc-item.is-done .sc-why{color:#15803d}
+.sc-item:has(input:focus-visible){outline:3px solid #2563eb;outline-offset:2px}
+.sc-flash{animation:scflash 1.2s ease 2}
+@keyframes scflash{50%{box-shadow:0 0 0 4px #fdba74;background:#fff7ed}}
+@media print{#actionProgress{position:static}.sc-next{display:none}#selfCheck,#selfCheck *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media (max-width:640px){.sc-item{font-size:15px!important}#selfCheck{padding:12px}.sc-msg b{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div><div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 9-9 10-4-1-9-5-9-10V6z"/><path d="m8 12 3 3 5-6"/></svg> FIELD SAFETY</div><h1>현장출장 경로 사전 위험점검</h1><div class="sub">출발 전 위험요인을 확인하고 예방조치를 준비하세요.</div></div>
+    <div class="badge">전국 배포 전 검수용 · v6.0 ADDRESS TEST</div>
+  </div>
+  <div class="card" style="padding:12px 16px;background:#f8fafc">
+    <b class="section-heading ">01 · 출장 정보</b><br><span class="hint">최초 1회 기본 출발지를 저장하면 다음 접속부터 자동으로 적용됩니다.</span>
+  </div>
+
+
+  
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="origin">출발지</label><div class="addr-field"><input id="origin" type="text" autocomplete="off" placeholder="예: 상림리 64-1 / 테헤란로 152"><div id="origin_suggestions" class="addr-suggestions"></div></div><div class="origin-actions"><button type="button" class="secondary" id="saveOriginButton" onclick="saveOrigin()">기본 출발지 저장</button></div><div id="originNote" class="hint" role="status">기본 출발지는 최초 1회 저장하면 다음 접속 시 자동 적용됩니다.</div></div>
+      <div><label for="destination">최종 도착지</label><div class="addr-field"><input id="destination" autocomplete="off" placeholder="예: 상림리 64-1 / 테헤란로 152"><div id="destination_suggestions" class="addr-suggestions"></div></div></div>
+    </div>
+
+    <div style="margin-top:12px">
+      <label>경유지 <span class="pill">선택 · 최대 5개</span></label>
+      <div id="waypointList"></div>
+      <button type="button" class="waypoint-add" onclick="addWaypoint()">＋ 경유지 추가</button>
+      <div class="waypoint-meta">위에서 아래 순서대로 경유합니다.</div>
+    </div>
+
+    <div style="margin-top:12px"><button id="runButton" class="full" onclick="runCheck()">출발 전 위험점검 실행</button></div>
+    <div class="hint">출발지·도착지·경유지는 시·군·구 없이 <b>도로명 + 건물번호</b> 또는 <b>동/리 + 지번</b>으로 전국 검색할 수 있습니다. 예: <b>테헤란로 152</b>, <b>상림리 64-1</b>. 정확히 일치하는 후보가 1곳이면 자동 선택하고, 그 외에는 목록에서 확인해 주세요.</div>
+  </div>
+
+  <div id="loading" role="status" class="card hidden"><strong id="loadingRoute"></strong><div id="loadingStatus">주소 확인 중…</div></div>
+
+  <div id="result" class="hidden">
+<div class="card">
+      <div class="result-title"><div><b>02 · 종합 위험점검 결과</b><div id="routeText" class="sub" style="margin-top:5px"></div></div><div id="grade" class="grade">-</div></div>
+      <div class="status" style="margin-top:14px">
+        <div class="stat"><div class="name">예상 이동거리</div><div id="distance" class="value">-</div></div>
+        <div class="stat"><div class="name">예상 소요시간</div><div id="duration" class="value">-</div></div>
+        <div class="stat"><div class="name">사고위험 참고구간</div><div id="riskCount" class="value">-</div></div>
+        <div class="stat"><div class="name">기상위험</div><div id="weatherRisk" class="value">-</div></div>
+      </div>
+    </div>
+<div class="card">
+      <b class="section-heading section-weather">출장 기상요약</b>
+      <div id="weatherSummary" style="margin-top:10px;line-height:1.7"></div>
+
+      <h3 class="weather-sub"><span>①</span> 가는 길 예상시간 기상</h3>
+      <div id="weatherMeta" class="hint" style="margin-top:6px"></div>
+      <div class="table-scroll" tabindex="0" aria-label="표 좌우 스크롤"><table><thead><tr><th>구분/지역</th><th>예상 통과시각</th><th>하늘상태</th><th>강수확률</th><th>강수형태</th><th>기온</th><th>풍속</th><th>판정</th></tr></thead><tbody id="weatherRows"></tbody></table></div>
+
+      <h3 class="weather-sub"><span>②</span> 당일 시간대별 기상변화</h3>
+      <div class="hint">출발·경유·도착지역의 당일 기상 변화를 함께 보여 복귀 시간대의 비·눈·강풍 가능성을 참고할 수 있습니다. 지난 시간은 이전 발표 예보(실측 아님)를 표시하며, 자료가 없으면 미제공으로 표시합니다. 실제 복귀 경로 예보는 별도로 확인하세요.</div>
+      <div class="timeline-wrap" style="margin-top:8px">
+        <div class="table-scroll" tabindex="0" aria-label="표 좌우 스크롤"><table><thead><tr id="timelineHead"><th>지역</th></tr></thead><tbody id="timelineRows"></tbody></table></div>
+      </div>
+    </div>
+<div class="card">
+      <b class="section-heading section-traffic">현재 사고·공사·통제</b>
+      <div id="itsStatus" class="hint" style="margin-top:6px"></div>
+      <div class="status" style="margin-top:12px;grid-template-columns:repeat(3,1fr)">
+        <div class="stat"><div class="name">현재 경로 돌발정보</div><div id="itsNearCount" class="value">-</div></div>
+        <div class="stat"><div class="name">최우선 위험</div><div id="itsTopRisk" class="value">-</div></div>
+        <div class="stat"><div class="name">조회시각</div><div id="itsUpdated" class="value" style="font-size:14px">-</div></div>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="표 좌우 스크롤"><table style="margin-top:12px">
+        <thead><tr><th>구분</th><th>도로/위치</th><th>발생·시작</th><th>상세</th><th>경로와 거리</th></tr></thead>
+        <tbody id="itsRows"></tbody>
+      </table></div>
+      <div class="hint">※ 국가교통정보센터(ITS) 실시간 돌발상황정보 중 실제 주행경로 1km 이내 정보만 표시합니다.</div>
+    </div>
+<div class="card">
+      <b class="section-heading ">자동 점검 항목</b>
+      <div class="table-scroll" tabindex="0" aria-label="표 좌우 스크롤"><table><thead><tr><th>항목</th><th>판정</th><th>근거</th></tr></thead><tbody id="checks"></tbody></table></div>
+    </div>
+<div class="card">
+      <b class="section-heading section-action">종합판정 상세</b>
+      <div id="gradeExplain" style="margin-top:10px;line-height:1.7"></div><div id="coverage" class="hint" role="status"></div><section id="selfCheck" aria-labelledby="selfCheckTitle"><span class="sc-eyebrow">출발 전 자가점검</span><h3 id="selfCheckTitle">출발 전 예방조치 확인</h3><p class="sc-sub">항목을 하나씩 실제로 확인하면서 눌러 체크하세요. 모두 체크하면 ‘출발 준비 완료’로 바뀝니다.</p><div id="actionProgress" role="status" aria-live="polite"></div><div id="actionsList"></div></section><div class="hint">이 점검은 이동경로 참고용이며 현장 작업 위험성평가 및 출발 승인 절차를 대체하지 않습니다. 운전 중 조작하지 마세요.</div><button type="button" class="secondary print-button" onclick="window.print()">점검 결과 인쇄 / PDF 저장</button>
+    </div>
+<div class="card" style="opacity:.94">
+      <details>
+        <summary style="cursor:pointer;font-weight:700">경로 통과지역 사고위험 참고정보 <span class="pill">과거 통계 · 상세보기</span></summary>
+        <div style="margin-top:10px">
+      <div class="hint" style="margin-top:6px">과거 사고자료 기반 참고정보입니다. 현재 사고 발생 여부를 의미하지 않습니다. ‘기타’ 비중이 높은 원인유형은 제외하고 사고건수·사망·중상 중심으로 표시합니다.</div>
+      <div class="hint">경로가 지나는 행정구역을 샘플링하여 도로교통공단 링크기반 교통사고 위험지역을 조회합니다. 데이터 연도는 현재연도부터 역순으로 자동 확인해 <b>실제로 제공되는 최신연도</b>를 사용합니다.</div>
+      <div class="table-scroll" tabindex="0" aria-label="표 좌우 스크롤"><table><thead><tr><th>구간/지역</th><th>사고건수</th><th>사망</th><th>중상</th><th>위험등급</th><th>해석</th></tr></thead><tbody id="riskRows"></tbody></table></div>
+    </div>
+      </details>
+    </div>
+  </div>
+  <details class="card">
+    <summary>관리자 진단 · 개발 로그</summary><div id="log" class="log">대기 중</div>
+  </details>
+
+    
+  <div class="card" style="font-size:12px;color:#667085">
+    <b>데이터 기준</b><br>
+    • 경로: 카카오모빌리티 자동차 길찾기<br>
+    • 기상: 기상청 단기예보<br>
+    • 사고위험: 도로교통공단 링크기반 교통사고 위험지역<br>
+    • 현재 사고·공사·통제: 국가교통정보센터(ITS) 돌발상황정보 실시간 연계<br>    • API 인증정보: 서버(Cloudflare Worker Secret)에서 관리 · 직원 입력 불필요
+  </div>
+
+  
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let waypointSeq=0;
+const selectedAddressById=new Map(), autocompleteTimers=new Map();
+function addWaypoint(value=''){
+  const list=$('waypointList');
+  if(list.querySelectorAll('.waypoint-row').length>=5){alert('경유지는 최대 5개까지 추가할 수 있습니다.');return;}
+  waypointSeq++; const id=`waypoint_${waypointSeq}`, row=document.createElement('div');
+  row.className='waypoint-row';
+  row.innerHTML=`<div class="addr-field" style="flex:1"><input class="waypoint-input" id="${id}" value="${esc(value)}" autocomplete="off" placeholder="예: 상림리 64-1 / 테헤란로 152"><div id="${id}_suggestions" class="addr-suggestions"></div></div><button type="button" class="waypoint-remove" title="경유지 삭제" onclick="selectedAddressById.delete('${id}');this.parentElement.remove()">−</button>`;
+  list.appendChild(row); setupAddressAutocomplete($(id));
+}
+function waypointValues(){
+  return [...document.querySelectorAll('.waypoint-input')]
+    .map(x=>(x.value||'').trim())
+    .filter(v=>v.length>0);
+}
+function waypointInputs(){return [...document.querySelectorAll('.waypoint-input')].filter(x=>(x.value||'').trim().length>0);}
+
+function normalizeServiceKey(k){
+  let s=(k||'').trim();
+  // 공공데이터포털의 Encoding/Decoding 키 어느 쪽을 붙여넣어도 동작하도록 정규화
+  if(/%[0-9A-Fa-f]{2}/.test(s)){
+    try{s=decodeURIComponent(s);}catch(e){}
+  }
+  return s;
+}
+function keyParam(k){ return encodeURIComponent(normalizeServiceKey(k)); }
+function log(s){ $('log').textContent += "\n"+s; $('log').scrollTop=$('log').scrollHeight; }
+// 직원배포용 API 게이트웨이
+// Cloudflare Worker 배포 후 아래 주소 한 줄만 실제 workers.dev 주소로 변경하세요.
+const API_PROXY_BASE = 'https://field-trip-safety-api.lme24.workers.dev';
+
+// =====================================================
+// v61.2: 카카오 지도 JavaScript SDK 우선 조회
+// 주소검색·키워드검색·좌표→주소·좌표→행정구역을 직원 브라우저가 카카오에 직접 조회합니다.
+// (Cloudflare Worker 경유 시 간헐적으로 응답이 지연되는 문제 회피)
+// SDK가 실패하거나 4초 안에 응답이 없으면 기존처럼 Worker를 거쳐 조회하고,
+// 이후 5분간은 Worker 경유로만 조회합니다.
+//
+// ▶ 설정: 카카오 개발자 콘솔 > 내 애플리케이션 > 앱 키 > 'JavaScript 키'를 아래에 넣으세요.
+//   - JavaScript 키는 등록된 사이트 도메인에서만 동작하므로 페이지에 넣어도 됩니다.
+//   - 플랫폼 > Web > 사이트 도메인에 운영/테스트 주소를 등록해야 합니다.
+//   - 비워두면 SDK를 쓰지 않고 기존 방식(Worker 경유)으로만 동작합니다.
+// =====================================================
+const KAKAO_JS_KEY = 'c1458a34fd7dc62e5361994a813818b9';
+const KAKAO_SDK_TIMEOUT_MS = 4000;
+let kakaoSdkPromise = null, kakaoSdkOffUntil = 0;
+
+function loadKakaoSdk(){
+  if(!KAKAO_JS_KEY) return Promise.reject(new Error('카카오 JavaScript 키 미설정'));
+  if(window.kakao?.maps?.services) return Promise.resolve();
+  if(kakaoSdkPromise) return kakaoSdkPromise;
+  kakaoSdkPromise = new Promise((resolve,reject)=>{
+    const timer = setTimeout(()=>reject(new Error('카카오 SDK 로드 시간초과')),6000);
+    const sc = document.createElement('script');
+    sc.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey='+encodeURIComponent(KAKAO_JS_KEY)+'&libraries=services&autoload=false';
+    sc.onload = ()=>{
+      try{
+        if(!window.kakao?.maps?.load) throw new Error('카카오 SDK 초기화 실패(도메인 등록·카카오맵 사용 설정 확인)');
+        window.kakao.maps.load(()=>{ clearTimeout(timer); resolve(); });
+      }catch(e){ clearTimeout(timer); reject(e); }
+    };
+    sc.onerror = ()=>{ clearTimeout(timer); reject(new Error('카카오 SDK 로드 실패')); };
+    document.head.appendChild(sc);
+  }).catch(e=>{ kakaoSdkPromise=null; throw e; });
+  return kakaoSdkPromise;
+}
+
+// REST(dapi.kakao.com/v2/local/...) 주소를 받아 같은 형식({documents,meta})으로 SDK 결과를 돌려줌
+async function kakaoSdkLocal(url, signal){
+  if(!KAKAO_JS_KEY || Date.now() < kakaoSdkOffUntil) return null;
+  const u = new URL(url), p = u.searchParams, path = u.pathname;
+  const kind = path.endsWith('/search/address.json') ? 'address'
+    : path.endsWith('/search/keyword.json') ? 'keyword'
+    : path.endsWith('/geo/coord2address.json') ? 'coord2address'
+    : path.endsWith('/geo/coord2regioncode.json') ? 'coord2region' : '';
+  if(!kind) return null;
+  try{
+    await loadKakaoSdk();
+    const svc = window.kakao.maps.services;
+    const size = Number(p.get('size')) || undefined;
+    const data = await new Promise((resolve,reject)=>{
+      const timer = setTimeout(()=>reject(new Error('카카오 SDK 응답 없음 ('+KAKAO_SDK_TIMEOUT_MS/1000+'초)')), KAKAO_SDK_TIMEOUT_MS);
+      if(signal?.aborted){ clearTimeout(timer); return reject(new DOMException('취소','AbortError')); }
+      signal?.addEventListener('abort',()=>{ clearTimeout(timer); reject(new DOMException('취소','AbortError')); },{once:true});
+      const cb = (result,status,pagination)=>{
+        clearTimeout(timer);
+        if(status===svc.Status.OK) resolve({documents:result, meta:{total_count:pagination?.totalCount ?? result.length, is_end:pagination ? !pagination.hasNextPage : true}, _via:'sdk'});
+        else if(status===svc.Status.ZERO_RESULT) resolve({documents:[], meta:{total_count:0, is_end:true}, _via:'sdk'});
+        else reject(new Error('카카오 SDK 상태: '+status));
+      };
+      const geocoder = new svc.Geocoder();
+      if(kind==='address') geocoder.addressSearch(p.get('query'), cb, size?{size}:undefined);
+      else if(kind==='keyword') new svc.Places().keywordSearch(p.get('query'), cb, size?{size}:undefined);
+      else if(kind==='coord2address') geocoder.coord2Address(Number(p.get('x')), Number(p.get('y')), cb);
+      else geocoder.coord2RegionCode(Number(p.get('x')), Number(p.get('y')), cb);
+    });
+    return data;
+  }catch(e){
+    if(e?.name==='AbortError') throw e;
+    kakaoSdkOffUntil = Date.now() + 5*60*1000;   // 5분간 Worker 경유로만 조회
+    throw e;
+  }
+}
+if(KAKAO_JS_KEY) loadKakaoSdk().catch(e=>log('카카오 SDK 준비 실패 → Worker 경유로 조회: '+e.message));
+
+
+function proxyUrl(targetUrl, nonce){
+  if(API_PROXY_BASE.includes('YOUR-WORKER-SUBDOMAIN')){
+    throw new Error('관리자 설정이 완료되지 않았습니다. Cloudflare Worker 주소를 index.html의 API_PROXY_BASE에 등록해 주세요.');
+  }
+  return API_PROXY_BASE.replace(/\/$/,'') + '/proxy?url=' + encodeURIComponent(targetUrl) + (nonce ? '&_h=' + encodeURIComponent(nonce) : '');
+}
+
+// v61.1: Worker /proxy 구간이 10~20초씩 무응답이 되는 현상(운영 페이지에서도 재현) 대응.
+// 응답이 늦으면 URL을 _h 값으로 바꾼 요청을 시간차로 추가 발송하고, 먼저 도착한 정상 응답만 사용합니다.
+const PROXY_HEDGE_AT=[0,1200,3000,6000,9000], PROXY_TOTAL_MS=15000;
+function hedgedProxyFetch(targetUrl, init, outerSignal){
+  return new Promise((resolve,reject)=>{
+    if(outerSignal?.aborted)return reject(new DOMException('취소','AbortError'));
+    const legs=[], timers=[]; let done=false, launched=0, pending=0, lastErr=null, lastRes=null;
+    const finish=(ok,v)=>{if(done)return;done=true;timers.forEach(clearTimeout);legs.forEach(c=>c.abort());outerSignal?.removeEventListener('abort',onAbort);ok?resolve(v):reject(v);};
+    const onAbort=()=>finish(false,new DOMException('취소','AbortError'));
+    const retryable=st=>st===429||st>=500;
+    const launch=()=>{
+      if(done||launched>=PROXY_HEDGE_AT.length)return;
+      const n=launched++;pending++;const c=new AbortController();legs.push(c);
+      const nonce=n?('h'+n+'.'+Math.random().toString(36).slice(2,8)):'';
+      // 본문까지 다 받아야 성공으로 처리합니다(헤더만 오고 본문이 멈추는 경우 대비).
+      fetch(proxyUrl(targetUrl,nonce),{...init,signal:c.signal})
+        .then(r=>r.text().then(t=>({ok:r.ok,status:r.status,statusText:r.statusText,text:()=>Promise.resolve(t)})))
+        .then(r=>{if(done)return; if(!retryable(r.status))return finish(true,r); lastRes=r; launch();})
+        .catch(e=>{if(done||e?.name==='AbortError')return; lastErr=e; launch();})
+        .finally(()=>{pending--; if(!done&&pending===0&&launched>=PROXY_HEDGE_AT.length){ lastRes?finish(true,lastRes):finish(false,lastErr||new DOMException('API 서버 응답 없음','TimeoutError')); }});
+    };
+    outerSignal?.addEventListener('abort',onAbort,{once:true});
+    PROXY_HEDGE_AT.forEach(ms=>timers.push(setTimeout(launch,ms)));
+    timers.push(setTimeout(()=>lastRes?finish(true,lastRes):finish(false,lastErr instanceof TypeError?lastErr:new DOMException('API 서버 응답 없음 ('+PROXY_TOTAL_MS/1000+'초)','TimeoutError')),PROXY_TOTAL_MS));
+  });
+}
+
+async function jfetch(url, opt={}){
+  // v61.2: 카카오 로컬 API는 SDK(브라우저 직접) 우선, 실패 시 아래 기존 경로(Worker)로 진행
+  if(/^https:\/\/dapi\.kakao\.com\/v2\/local\//i.test(url)){
+    try{ const viaSdk=await kakaoSdkLocal(url,opt.signal); if(viaSdk) return viaSdk; }
+    catch(e){ if(e?.name==='AbortError') throw e; log('카카오 SDK 조회 실패 → Worker 경유로 재시도: '+e.message); }
+  }
+  let fetchUrl=url, fetchOpt=opt;
+  if(/^https?:\/\//i.test(url)){
+    fetchUrl=proxyUrl(url);
+    // API 인증 헤더/키는 Worker에서 서버측 Secret으로 주입합니다.
+    fetchOpt={method:'GET',headers:{'Accept':'application/json'},signal:opt.signal};
+  }
+  const r=(fetchUrl!==url)?await hedgedProxyFetch(url,{method:'GET',headers:{'Accept':'application/json'}},opt.signal):await fetch(fetchUrl,fetchOpt);
+  const raw=await r.text();
+  if(!r.ok){
+    let detail=raw.replace(/\s+/g,' ').trim();
+    if(detail.length>700) detail=detail.slice(0,700)+'...';
+    throw new Error(`${r.status} ${r.statusText}${detail ? ' / 응답: '+detail : ''}`);
+  }
+  try{return JSON.parse(raw);}
+  catch(e){ throw new Error('JSON 파싱 실패 / 응답: '+raw.slice(0,500)); }
+}
+function addressCandidates(addr){
+  const a=String(addr).trim().replace(/\s+/g,' ');
+  const spaced=a.replace(/(동|리|가|읍|면|로|길)(?=산?\d)/g,'$1 ').replace(/산\s*(?=\d)/g,'산 ');
+  return [...new Set([spaced,a])];
+}
+async function kakaoAddressSearch(q,key,signal){return await jfetch('https://dapi.kakao.com/v2/local/search/address.json?size=10&query='+encodeURIComponent(q),{headers:{Authorization:'KakaoAK '+key},signal});}
+async function kakaoKeywordSearch(q,key,signal){return await jfetch('https://dapi.kakao.com/v2/local/search/keyword.json?size=15&query='+encodeURIComponent(q),{headers:{Authorization:'KakaoAK '+key},signal});}
+function normalizeFullAddress(d,q){return d.address?.address_name||d.road_address?.address_name||d.address_name||d.road_address_name||q;}
+function pointFromDoc(d,q,method){const display=normalizeFullAddress(d,q);return{x:+d.x,y:+d.y,display,matched:display,method,road:d.road_address?.address_name||d.road_address_name||'',place:d.place_name||''};}
+function addrScore(p,raw){
+  const c=s=>String(s||'').replace(/\s+/g,'').replace(/[()]/g,'');
+  const full=c([p.display,p.road,p.place].filter(Boolean).join(' '));let score=0;
+  for(const x of String(raw).trim().split(/\s+/).filter(Boolean))if(full.includes(c(x)))score+=20;
+  const lot=(String(raw).match(/(?:^|\s)(산\s*)?(\d+(?:-\d+)?)(?=\s|$)/)||[])[0]?.trim()||'';
+  if(lot&&full.includes(c(lot)))score+=60;if(c(p.display).includes(c(raw)))score+=100;return score;
+}
+const addressCache=new Map(), addressJobs=new WeakMap();
+async function searchAddressOptions(raw,key,signal){
+  const q=String(raw||'').trim().replace(/\s+/g,' '); if(q.length<2)return [];
+  const cached=addressCache.get(q);if(cached&&Date.now()-cached.time<300000)return cached.items;
+  async function requestOnce(fn,query,label){
+    const c=new AbortController();const abort=()=>c.abort();if(signal?.aborted)throw new DOMException('취소','AbortError');signal?.addEventListener('abort',abort,{once:true});
+    let timer;
+    try{const data=await Promise.race([fn(query,key,c.signal),new Promise((_,reject)=>{timer=setTimeout(()=>{reject(new DOMException(label+' 응답 없음 (16초)','TimeoutError'));c.abort();},16000);})]);return data.documents||[];}
+    finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
+  }
+  const normalized=addressCandidates(q)[0];
+  let docs;
+  try {
+    docs=await requestOnce(kakaoAddressSearch,normalized,'주소검색');
+  } catch(error) {
+    const temporaryFailure=error instanceof TypeError
+      || /^(502|503|504|522|524|525) /.test(error.message);
+    if(signal?.aborted || !temporaryFailure) throw error;
+    docs=await requestOnce(kakaoAddressSearch,normalized,'주소검색');
+  }
+  let method='주소검색';
+  if(!docs.length){docs=await requestOnce(kakaoKeywordSearch,normalized,'키워드검색');method='키워드검색';}
+  if(signal?.aborted)throw new DOMException('취소','AbortError');
+  const items=docs.filter(d=>d.x&&d.y&&Number.isFinite(+d.x)&&Number.isFinite(+d.y)).map(d=>pointFromDoc(d,normalized,method)).sort((a,b)=>addrScore(b,q)-addrScore(a,q)).slice(0,10);
+  if(items.length){if(addressCache.size>=100)addressCache.delete(addressCache.keys().next().value);addressCache.set(q,{time:Date.now(),items});}return items;
+}
+function addrBox(input){return $(input.id+'_suggestions');}
+function hideAddr(input){const b=addrBox(input);if(b){b.classList.remove('show');b.innerHTML='';}}
+function chooseAddr(input,p){cancelAddressJob(input);selectedAddressById.set(input.id,p);input.value=p.display;input.classList.add('addr-selected');hideAddr(input);}
+function renderAddr(input,items,msg=''){
+  const b=addrBox(input);if(!b)return;
+  if(msg){b.innerHTML=`<div class="addr-note">${esc(msg)}</div>`;b.classList.add('show');return;}
+  if(!items.length){b.innerHTML='<div class="addr-note">주소 후보가 없습니다. 도로명·동/리 및 번호를 확인하거나 지역명을 추가해 주세요.</div>';b.classList.add('show');return;}
+  b.innerHTML=items.map((p,i)=>`<button type="button" class="addr-item" data-i="${i}"><div class="addr-main">${esc(p.display)}</div>${p.road&&p.road!==p.display?`<div class="addr-sub">도로명 ${esc(p.road)}</div>`:''}${p.place?`<div class="addr-sub">${esc(p.place)}</div>`:''}</button>`).join('');
+  [...b.querySelectorAll('.addr-item')].forEach(el=>el.addEventListener('click',()=>chooseAddr(input,items[+el.dataset.i])));b.classList.add('show');
+}
+function cancelAddressJob(input){addressJobs.get(input)?.abort();addressJobs.delete(input);clearTimeout(autocompleteTimers.get(input.id));autocompleteTimers.delete(input.id);}
+async function refreshAddr(input){
+  cancelAddressJob(input);const raw=input.value.trim();if(selectedAddressById.get(input.id)?.display===raw)return;selectedAddressById.delete(input.id);input.classList.remove('addr-selected');
+  if(raw.length<2){hideAddr(input);return;}const job=new AbortController();addressJobs.set(input,job);renderAddr(input,[],'주소 검색 중...');
+  try{const items=await searchAddressOptions(raw,'__SERVER__',job.signal,msg=>{if(!job.signal.aborted&&input.value.trim()===raw)renderAddr(input,[],msg);});if(!job.signal.aborted&&input.isConnected&&input.value.trim()===raw&&!selectedAddressById.has(input.id)){renderAddr(input,items);}}catch(e){if(!job.signal.aborted&&input.isConnected&&input.value.trim()===raw&&!selectedAddressById.has(input.id))renderAddr(input,[],`주소검색 오류: ${e.message}`);}finally{if(addressJobs.get(input)===job)addressJobs.delete(input);}
+}
+function setupAddressAutocomplete(input){
+  if(!input||input.dataset.auto==='1')return;input.dataset.auto='1';let composing=false;
+  const schedule=()=>{cancelAddressJob(input);selectedAddressById.delete(input.id);input.classList.remove('addr-selected');hideAddr(input);if(input.value.trim().length>=2)autocompleteTimers.set(input.id,setTimeout(()=>refreshAddr(input),300));};
+  input.addEventListener('compositionstart',()=>{composing=true;cancelAddressJob(input);selectedAddressById.delete(input.id);input.classList.remove('addr-selected');hideAddr(input);});
+  input.addEventListener('compositionend',()=>{composing=false;schedule();});
+  input.addEventListener('input',e=>{if(!composing&&!e.isComposing)schedule();});
+  input.addEventListener('focus',()=>{if(!composing&&input.value.trim().length>=2&&!selectedAddressById.has(input.id)&&!autocompleteTimers.has(input.id)&&!addressJobs.has(input))refreshAddr(input);});
+  input.addEventListener('keydown',e=>{if(composing||e.isComposing||e.keyCode===229)return;if(e.key==='Escape'){cancelAddressJob(input);hideAddr(input);}if(e.key==='Enter'){e.preventDefault();refreshAddr(input);}});
+}
+async function geocode(addr,key){
+  const raw=String(addr||'').trim();const items=await searchAddressOptions(raw,key);
+  if(!items.length)throw new Error(`주소를 찾지 못했습니다: ${raw}`);
+  return items[0];
+}
+async function geocodeInput(input,key){
+  cancelAddressJob(input);
+  const selected=selectedAddressById.get(input.id);
+  if(selected&&input.value.trim()===selected.display)return selected;
+  const raw=input.value.trim(),items=await searchAddressOptions(raw,key);
+  if(!items.length){renderAddr(input,[]);throw new Error(`주소를 찾지 못했습니다: ${raw}\n도로명·동/리 및 번호를 확인하거나 지역명을 추가해 주세요.`);}
+  
+  renderAddr(input,items);throw new Error(`"${raw}" 주소 후보를 확인해야 합니다.\n입력창 아래에서 정확한 주소를 선택한 뒤 다시 실행해 주세요.`);
+}
+async function regionCode(x,y,key){
+  const u=`https://dapi.kakao.com/v2/local/geo/coord2regioncode.json?x=${x}&y=${y}`;
+  const j=await jfetch(u,{headers:{Authorization:'KakaoAK '+key}});
+  const d=j.documents.find(v=>v.region_type==='B')||j.documents[0];
+  return {code:d.code, name:d.address_name, sido:d.code.slice(0,2), gugun:d.code.slice(2,5)};
+}
+async function route(o,d,key,wps=[]){
+  let u=`https://apis-navi.kakaomobility.com/v1/directions?origin=${o.x},${o.y}&destination=${d.x},${d.y}&priority=RECOMMEND&roadevent=0&road_details=true&summary=false`;
+  if(wps.length){
+    const wparam=wps.map(w=>`${w.x},${w.y}`).join('|');
+    u += `&waypoints=${encodeURIComponent(wparam)}`;
+  }
+  u += `&road_details_extra_info=roadevent`;
+  const j=await jfetch(u,{headers:{Authorization:'KakaoAK '+key,'Content-Type':'application/json'}});
+  if(!j.routes?.length || j.routes[0].result_code!==0) throw new Error(j.routes?.[0]?.result_msg||'경로 조회 실패');
+  return j.routes[0];
+}
+function routePoints(rt){
+  const pts=[];
+  for(const sec of rt.sections||[]) for(const road of sec.roads||[]){
+    const v=road.vertexes||[]; for(let i=0;i<v.length;i+=2) pts.push({x:+v[i],y:+v[i+1]});
+  }
+  return pts;
+}
+function extractRoadEvents(obj){
+  const found=[];
+  const seen=new Set();
+  function walk(x,path=''){
+    if(!x||typeof x!=='object') return;
+    if(Array.isArray(x)){ x.forEach((v,i)=>walk(v,path+'['+i+']')); return; }
+    const keys=Object.keys(x);
+    const joined=keys.join('|').toLowerCase();
+    if(/road.?event|incident|accident|construction|closure|block/.test(joined)){
+      const raw=JSON.stringify(x);
+      if(raw.length<5000){
+        const sig=raw.slice(0,800);
+        if(!seen.has(sig)){seen.add(sig);found.push(x);}
+      }
+    }
+    keys.forEach(k=>walk(x[k],path+'.'+k));
+  }
+  walk(obj);
+  return found.slice(0,20);
+}
+function eventSummary(ev){
+  const pairs=[];
+  const pick=(names)=>{
+    for(const n of names) if(ev[n]!=null && ev[n]!=='') return ev[n];
+    return '';
+  };
+  const type=pick(['type','event_type','road_event_type','category','kind'])||'유고정보';
+  const road=pick(['road_name','roadName','name','location','address'])||'-';
+  const detail=pick(['description','message','detail','content','guidance','event_name'])||'경로 계산에 유고정보 반영';
+  return {type:String(type),road:String(road),detail:String(detail)};
+}
+
+function sample(arr,n=8){ if(arr.length<=n)return arr; return [...Array(n)].map((_,i)=>arr[Math.floor(i*(arr.length-1)/(n-1))]); }
+function hav(a,b){ const R=6371000,p=Math.PI/180,d1=(b.y-a.y)*p,d2=(b.x-a.x)*p;
+  const q=Math.sin(d1/2)**2+Math.cos(a.y*p)*Math.cos(b.y*p)*Math.sin(d2/2)**2; return 2*R*Math.asin(Math.sqrt(q)); }
+
+async function riskAreas(region, year, dataKey){
+  const u=`https://apis.data.go.kr/B552061/accidentRiskArea/getRestAccidentRiskArea?ServiceKey=${keyParam(dataKey)}&searchYearCd=${year}&siDo=${region.sido}&guGun=${region.gugun}&type=json&numOfRows=100&pageNo=1`;
+  const j=await jfetch(u);
+  const items=j.response?.body?.items?.item || j.items?.item || [];
+  return Array.isArray(items)?items:(items?[items]:[]);
+}
+
+// EPSG:5179 -> WGS84 근사 변환은 외부 proj4 없이 어려워, 중심좌표 거리필터 대신
+// "경로가 지나가는 법정 시군구" 단위 위험지역을 수집한다. 화면에 이 한계를 명확히 표시.
+async function collectRisks(pts,key,dataKey){
+  const regs=new Map();
+  await Promise.all(sample(pts,7).map(async p=>{
+    try{ const r=await regionCode(p.x,p.y,key); regs.set(r.sido+r.gugun,r); }
+    catch(e){ log('행정구역 샘플 실패 '+e.message); }
+  }));
+  const years=[];
+  const y0=new Date().getFullYear();
+  for(let y=y0;y>=y0-6;y--) years.push(String(y));
+
+  for(const year of years){
+    const all=[]; let ok=0;
+    log('사고위험 데이터 연도 확인: '+year);
+    await Promise.all([...regs.values()].map(async r=>{
+      try{
+        const x=await riskAreas(r,year,dataKey); ok++;
+        x.forEach(v=>all.push({...v,_region:r.name,_year:year}));
+      }catch(e){ log(`사고위험 API ${year} ${r.name} 실패: `+e.message); }
+    }));
+    if(ok>0 && all.length>0){
+      log('사고위험 최신 제공연도 선택: '+year);
+      return {regions:[...regs.values()],items:all,year};
+    }
+  }
+  return {regions:[...regs.values()],items:[],year:'확인불가'};
+}
+
+// 기상청 Lambert Conformal Conic 변환
+function toGrid(lat,lon){
+  const RE=6371.00877,GRID=5.0,SLAT1=30,SLAT2=60,OLON=126,OLAT=38,XO=43,YO=136,DEGRAD=Math.PI/180;
+  const re=RE/GRID, sl1=SLAT1*DEGRAD, sl2=SLAT2*DEGRAD, olon=OLON*DEGRAD, olat=OLAT*DEGRAD;
+  let sn=Math.tan(Math.PI*.25+sl2*.5)/Math.tan(Math.PI*.25+sl1*.5); sn=Math.log(Math.cos(sl1)/Math.cos(sl2))/Math.log(sn);
+  let sf=Math.tan(Math.PI*.25+sl1*.5); sf=Math.pow(sf,sn)*Math.cos(sl1)/sn;
+  let ro=Math.tan(Math.PI*.25+olat*.5); ro=re*sf/Math.pow(ro,sn);
+  let ra=Math.tan(Math.PI*.25+lat*DEGRAD*.5); ra=re*sf/Math.pow(ra,sn);
+  let th=lon*DEGRAD-olon; if(th>Math.PI)th-=2*Math.PI;if(th<-Math.PI)th+=2*Math.PI; th*=sn;
+  return {nx:Math.floor(ra*Math.sin(th)+XO+0.5),ny:Math.floor(ro-ra*Math.cos(th)+YO+0.5)};
+}
+function kmaBase(){
+  const now=new Date(); now.setMinutes(now.getMinutes()-25);
+  const slots=[2,5,8,11,14,17,20,23]; let h=slots.filter(x=>x<=now.getHours()).pop();
+  if(h===undefined){ now.setDate(now.getDate()-1); h=23; }
+  const y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');
+  return {date:`${y}${m}${d}`,time:String(h).padStart(2,'0')+'00'};
+}
+async function weather(lat,lon,dataKey,depart){
+  const g=toGrid(lat,lon), b=kmaBase();
+  async function fetchBase(base){
+    const u=`https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst?serviceKey=${keyParam(dataKey)}&pageNo=1&numOfRows=1000&dataType=JSON&base_date=${base.date}&base_time=${base.time}&nx=${g.nx}&ny=${g.ny}`;
+    const j=await jfetch(u); const items=j.response?.body?.items?.item;
+    if(!Array.isArray(items)||!items.length) throw new Error('기상청 예보자료 미수신: '+(j.response?.header?.resultMsg||'응답 없음'));
+    const by={}; for(const it of items){ const k=String(it.fcstDate)+String(it.fcstTime).padStart(4,'0'); (by[k]??={date:String(it.fcstDate),time:String(it.fcstTime).padStart(4,'0'),issueDate:base.date,issueTime:base.time})[it.category]=it.fcstValue; }
+    return Object.values(by);
+  }
+  const rows=await fetchBase(b), ymd=localYmd(depart), now=new Date();
+  let historicalError=false;
+  if(ymd===localYmd(now)&&[6,9,12,15,18,21].some(h=>h<now.getHours()&&!nearestForecastAtHour(rows,ymd,h))){
+    const old=new Date(now);old.setDate(old.getDate()-1);
+    try{const prior=await fetchBase({date:localYmd(old),time:'2300'}); const keys=new Set(rows.map(r=>r.date+r.time)); for(const r of prior){if(r.date===ymd&&forecastDate(r)<now&&!keys.has(r.date+r.time)){rows.push({...r,historical:true});keys.add(r.date+r.time);}}}catch(e){historicalError=true;}
+  }
+  return {rows,baseDate:b.date,baseTime:b.time,nx:g.nx,ny:g.ny,historicalError};
+}
+function addressLines(value){
+  const a=String(value||'').trim().split(/\s+/); if(a.length<3)return esc(value);
+  const short={'경상남도':'경남','경상북도':'경북','전라남도':'전남','전북특별자치도':'전북','충청남도':'충남','충청북도':'충북','경기도':'경기','강원특별자치도':'강원','제주특별자치도':'제주','서울특별시':'서울','부산광역시':'부산','대구광역시':'대구','인천광역시':'인천','광주광역시':'광주','대전광역시':'대전','울산광역시':'울산','세종특별자치시':'세종'};
+  a[0]=short[a[0]]||a[0]; let i=1;while(i<a.length-1&&/[시군구]$/.test(a[i]))i++;
+  const head=a.slice(0,i).join(' '), rest=a.slice(i); const n=rest.findIndex(v=>/^(산)?\d/.test(v)||v==='산');
+  const lines=n>0?[head,rest.slice(0,n).join(' '),rest.slice(n).join(' ')]:[head,rest.join(' ')];return lines.map(v=>'<span>'+esc(v)+'</span>').join('');
+}
+function ptyName(v){ return ({'0':'없음','1':'비','2':'비/눈','3':'눈','4':'소나기'})[String(v)]||v||'-'; }
+function weatherScore(rows){
+  let score=0, reasons=[];
+  for(const r of rows.slice(0,6)){
+    const pop=+r.POP||0, wsd=+r.WSD||0, pty=String(r.PTY||'0');
+    if(pop>=70){score=Math.max(score,1);reasons.push('강수확률 70% 이상');}
+    if(pty==='3'||pty==='2'){score=Math.max(score,2);reasons.push('눈/비·눈 예보');}
+    if(wsd>=9){score=Math.max(score,2);reasons.push('강풍 수준 풍속');} else if(wsd>=5){score=Math.max(score,1);reasons.push('다소 강한 바람');}
+  }
+  return {score,reasons:[...new Set(reasons)]};
+}
+function fmtDate(s){return s?`${s.slice(4,6)}/${s.slice(6,8)} ${s.slice(0,2)}:${s.slice(2,4)}`:'-';}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+function numVal(v){
+  const n=Number(String(v??'').replace(/[^0-9.-]/g,''));
+  return Number.isFinite(n)?n:0;
+}
+function riskStats(x){
+  // API 필드명이 서비스 응답 버전에 따라 달라질 수 있어 후보명을 폭넓게 확인
+  const accidents=numVal(x.acdnt_occrrnc_cnt ?? x.accident_cnt ?? x.acc_cnt ?? x.tot_acc_cnt ?? x.occrrnc_cnt);
+  const deaths=numVal(x.dth_dnv_cnt ?? x.death_cnt ?? x.dth_cnt ?? x.deaths);
+  const serious=numVal(x.se_dnv_cnt ?? x.serious_cnt ?? x.se_cnt ?? x.serious_injury_cnt);
+  return {accidents,deaths,serious};
+}
+function riskGrade(x){
+  const s=riskStats(x);
+  // 중대결과를 우선하고 사고건수를 보조로 사용하는 설명용 등급
+  const score=s.accidents + s.serious*2 + s.deaths*5;
+  if(s.deaths>=1 || score>=12) return {label:'🔴 높음',cls:'bad',desc:'사망·중상 등 중대사고 또는 사고빈도가 상대적으로 높음'};
+  if(s.serious>=1 || score>=5) return {label:'🔴 주의',cls:'warn',desc:'사고 또는 중상사고 이력이 있어 통과 시 주의 필요'};
+  return {label:'🟢 참고',cls:'good',desc:'제공 데이터상 중대사고 지표가 상대적으로 낮음'};
+}
+function riskAreaName(x){
+  return x.spot_nm || x.risk_area_nm || x.acdnt_spot_nm || x.road_nm || x.addr || x.address || x.sido_sgg_nm || '위치정보 제공';
+}
+
+function departureDate(){ return new Date(); }
+function addSeconds(date,sec){ return new Date(date.getTime()+sec*1000); }
+function dtText(d){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+function forecastDate(row){
+  return new Date(+row.date.slice(0,4),+row.date.slice(4,6)-1,+row.date.slice(6,8),+row.time.slice(0,2),+row.time.slice(2,4));
+}
+function nearestForecast(rows,target){
+  if(!rows?.length) return null;
+  const r=[...rows].sort((a,b)=>Math.abs(forecastDate(a)-target)-Math.abs(forecastDate(b)-target))[0]; return Math.abs(forecastDate(r)-target)<=3600000?r:null;
+}
+function pointWeatherScore(r){
+  if(!r) return {score:0,label:'자료없음',cls:'warn',reason:'예보 데이터 없음'};
+  const pop=+r.POP||0, wsd=+r.WSD||0, pty=String(r.PTY||'0');
+  if(pty==='3'||pty==='2'||wsd>=9) return {score:2,label:'🔴 위험',cls:'bad',reason:pty==='3'||pty==='2'?'눈/비·눈 예보':'강풍'};
+  if(pop>=70||wsd>=5||pty==='1'||pty==='4') return {score:1,label:'🔴 주의',cls:'warn',reason:pty!=='0'?'강수 예보':pop>=70?'강수확률 높음':'다소 강한 바람'};
+  return {score:0,label:'🟢 양호',cls:'good',reason:'특이 기상조건 없음'};
+}
+function legDurations(rt,points){
+  const legs=points.length-1;
+  const secs=[];
+  if(Array.isArray(rt.sections) && rt.sections.length===legs && rt.sections.every(s=>Number.isFinite(+s.duration))){
+    return rt.sections.map(s=>+s.duration);
+  }
+  // API section 수가 예상과 다르면 각 지점 간 직선거리 비율로 전체 예상시간을 배분
+  const ds=[];
+  for(let i=0;i<legs;i++){
+    const a=points[i],b=points[i+1], rad=Math.PI/180;
+    const dlat=(b.y-a.y)*rad, dlon=(b.x-a.x)*rad;
+    const h=Math.sin(dlat/2)**2+Math.cos(a.y*rad)*Math.cos(b.y*rad)*Math.sin(dlon/2)**2;
+    ds.push(6371000*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h)));
+  }
+  const sum=ds.reduce((a,b)=>a+b,0)||1;
+  return ds.map(d=>(+rt.summary.duration||0)*d/sum);
+}
+
+function localYmd(d){
+  return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+}
+function pickTimelineHours(depart){ return [6,9,12,15,18,21]; }
+function nearestForecastAtHour(rows, ymd, hour){
+  const target=new Date(
+    +ymd.slice(0,4), +ymd.slice(4,6)-1, +ymd.slice(6,8),
+    hour, 0
+  );
+  const same=(rows||[]).filter(r=>r.date===ymd);
+  return same.find(r=>r.time===String(hour).padStart(2,'0')+'00')||null;
+}
+function skyName(v){
+  const n=String(v??'');
+  return n==='1'?'맑음':n==='3'?'구름많음':n==='4'?'흐림':'하늘상태 미제공';
+}
+function weatherIcon(r){
+  const p=String(r?.PTY||'0');
+  if(p==='3') return '❄️';
+  if(p==='2') return '🌨️';
+  if(p==='1'||p==='4') return '🌧️';
+  const sky=String(r?.SKY||'');
+  if(sky==='1') return '☀️';
+  if(sky==='3') return '🌤️';
+  if(sky==='4') return '☁️';
+  return '🌡️';
+}
+function timelineCell(r){
+  if(!r) return {html:'<span class="hint">예보 없음</span>',score:0,reason:'예보 데이터 없음'};
+  const s=pointWeatherScore(r);
+  const pty=ptyName(r.PTY), sky=skyName(r.SKY);
+  const pop=+r.POP||0, tmp=r.TMP??'-', wsd=r.WSD??'-';
+  const icon=weatherIcon(r);
+  return {
+    html:`${icon} ${tmp}℃<br><span class="hint">${sky} · 강수 ${pop}%<br>${pty} · 풍속 ${wsd}m/s</span>`,
+    score:s.score,label:s.label,reason:s.reason
+  };
+}
+function firstWeatherOnset(timelineData,hours,depart){
+  const depHour=depart.getHours();
+  const hits=[];
+  for(const row of timelineData){
+    row.cells.forEach((c,i)=>{
+      const h=hours[i];
+      if(h<depHour) return;
+      const r=c.row;
+      if(!r) return;
+      const pty=String(r.PTY||'0'), pop=+r.POP||0, wsd=+r.WSD||0;
+      if(pty!=='0'||pop>=60||wsd>=5){
+        hits.push({h,label:row.label,pty,pop,wsd,reason:c.reason});
+      }
+    });
+  }
+  hits.sort((a,b)=>a.h-b.h);
+  return hits[0]||null;
+}
+function buildWeatherSummary(weatherPoints, timelineData, hours, depart){
+  let maxScore=0, messages=[];
+  // 가는 길
+  for(const x of weatherPoints){
+    if(x.score.score>maxScore) maxScore=x.score.score;
+    if(x.score.score>0) messages.push(`${x.label} ${dtText(x.eta)}: ${x.score.reason}`);
+  }
+  // 당일 이후 시간대
+  const depHour=depart.getHours();
+  for(const row of timelineData){
+    row.cells.forEach((c,i)=>{
+      const h=hours[i];
+      if(h>=depHour && c.score>0){
+        if(c.score>maxScore) maxScore=c.score;
+        messages.push(`${row.label} ${String(h).padStart(2,'0')}시: ${c.reason}`);
+      }
+    });
+  }
+  messages=[...new Set(messages)];
+  const grade=maxScore>=2
+    ? {txt:'🔴 위험',cls:'bad'}
+    : maxScore===1
+      ? {txt:'🔴 주의',cls:'warn'}
+      : {txt:'🟢 양호',cls:'good'};
+  let headline='';
+  if(messages.length){
+    const later=messages.filter(m=>{
+      const mh=m.match(/(\d{2})시/); return mh && +mh[1]>=depHour+2;
+    });
+    headline=later.length
+      ? `가는 길 이후에도 기상 변화가 예상됩니다. 특히 ${later[0]}`
+      : messages[0];
+  } else {
+    headline='현재 조회 가능한 당일 기상예보에서 뚜렷한 위험요인이 확인되지 않았습니다.';
+  }
+  return {grade,headline,messages};
+}
+
+function routeBounds(pts,pad=0.08){
+  const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+  return {
+    minX:Math.min(...xs)-pad,maxX:Math.max(...xs)+pad,
+    minY:Math.min(...ys)-pad,maxY:Math.max(...ys)+pad
+  };
+}
+function itsGet(obj,names,def=''){
+  for(const n of names){
+    if(obj && obj[n]!=null && obj[n]!=='') return obj[n];
+  }
+  return def;
+}
+function itsCoord(ev){
+  const x=Number(itsGet(ev,['coordx','coordX','x','lng','lon','longitude']));
+  const y=Number(itsGet(ev,['coordy','coordY','y','lat','latitude']));
+  return Number.isFinite(x)&&Number.isFinite(y)?{x,y}:null;
+}
+function distToRouteMeters(ev,pts){
+  const c=itsCoord(ev); if(!c)return Infinity;
+  let best=Infinity;
+  const step=Math.max(1,Math.floor(pts.length/500));
+  for(let i=0;i<pts.length;i+=step){
+    const d=haversine(c,pts[i]); if(d<best)best=d;
+  }
+  return best;
+}
+function haversine(a,b){
+  const R=6371000, rad=Math.PI/180;
+  const dlat=(b.y-a.y)*rad, dlon=(b.x-a.x)*rad;
+  const h=Math.sin(dlat/2)**2+Math.cos(a.y*rad)*Math.cos(b.y*rad)*Math.sin(dlon/2)**2;
+  return 2*R*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+}
+async function itsEventInfo(apiKey,bounds){
+  // ITS 인증키는 브라우저에 두지 않고 Cloudflare Worker Secret에서 사용합니다.
+  const url=API_PROXY_BASE.replace(/\/$/,'') + '/its-events?'
+    +new URLSearchParams({
+      minX:String(bounds.minX),
+      maxX:String(bounds.maxX),
+      minY:String(bounds.minY),
+      maxY:String(bounds.maxY)
+    }).toString();
+
+  // v61.1: 본문 수신 중 멈춤 대비 — 시도당 8초, 최대 3회 (재시도 URL은 _h 값으로 구분)
+  let r=null, raw='', lastErr=null;
+  for(let i=0;i<3;i++){
+    const c=new AbortController(); const timer=setTimeout(()=>c.abort(),8000);
+    try{
+      r=await fetch(url+(i?'&_h=i'+i+'.'+Math.random().toString(36).slice(2,8):''),{method:'GET',headers:{'Accept':'application/json'},signal:c.signal});
+      raw=await r.text();
+      if((r.status===429||r.status>=500)&&i<2){ r=null; continue; }
+      break;
+    }catch(e){ lastErr=e; r=null; }
+    finally{ clearTimeout(timer); }
+  }
+  if(!r) throw (lastErr?.name==='AbortError' ? new Error('ITS 응답 없음 (8초×3회)') : (lastErr||new Error('ITS 조회 실패')));
+
+  if(!r.ok){
+    let detail=raw.replace(/\s+/g,' ').trim();
+    if(detail.length>700) detail=detail.slice(0,700)+'...';
+    throw new Error(`${r.status} ${r.statusText}${detail ? ' / 응답: '+detail : ''}`);
+  }
+
+  let data;
+  try{ data=JSON.parse(raw); }
+  catch(e){ throw new Error('ITS JSON 파싱 실패 / 응답: '+raw.slice(0,500)); }
+
+  // Worker가 522/5xx를 최대 3회 재시도한 뒤 일시 장애 상태를 반환한 경우
+  if(data && data.available===false){
+    throw new Error(data.message || '실시간 교통정보를 일시적으로 조회할 수 없습니다. 잠시 후 다시 조회해 주세요.');
+  }
+
+  return data;
+}
+function extractItsEvents(j){
+  const r=j?.response??j;
+  const candidates=[
+    r?.data, r?.items, r?.body?.items?.item, r?.body?.items,
+    j?.data, j?.items
+  ];
+  for(const c of candidates){
+    if(Array.isArray(c)) return c;
+    if(c && Array.isArray(c.item)) return c.item;
+  }
+  return [];
+}
+function normalizeItsEvent(ev,pts){
+  const eventType=String(itsGet(ev,['eventType','eventtype','type','eventDetailType'],'기타'));
+  const road=String(itsGet(ev,['roadName','roadname','roadNm','road','location'],'-'));
+  const msg=String(itsGet(ev,['message','eventDetail','eventdetail','eventDetailType','description','eventDescription'],'-'));
+  const start=String(itsGet(ev,['startDate','startdate','eventStartDate','eventstartdate','regDate','regdate'],'-'));
+  const lanes=String(itsGet(ev,['lanesBlocked','lanesblocked','lane','controlType','controltype'],''));
+  const distance=distToRouteMeters(ev,pts);
+  const txt=(eventType+' '+msg+' '+lanes).toLowerCase();
+  let severity=1;
+  if(/공사|작업|보수|사고|통제|전면|침수|화재|낙하|고장|재난/.test(txt)) severity=2;
+  if(/전면통제|전면 통제|사망|중상|침수|붕괴/.test(txt)) severity=3;
+  // 실제 경로에 매우 가까운 공사·사고·통제는 최소 주의
+  if(distance<=1000 && /공사|작업|보수|사고|통제|침수|낙하|고장/.test(txt)) severity=Math.max(severity,2);
+  return {raw:ev,eventType,road,msg,start,lanes,distance,severity,coord:itsCoord(ev)};
+}
+
+function fmtItsDate(v){
+  const s=String(v||'').replace(/\D/g,'');
+  if(s.length>=12){
+    const yy=s.slice(0,4), mm=s.slice(4,6), dd=s.slice(6,8), hh=s.slice(8,10), mi=s.slice(10,12);
+    return `${yy}-${mm}-${dd} ${hh}:${mi}`;
+  }
+  if(s.length>=8) return `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`;
+  return v||'-';
+}
+async function reverseGeocodeKakao(x,y,key,signal){
+  try{
+    const u=`https://dapi.kakao.com/v2/local/geo/coord2address.json?x=${x}&y=${y}`;
+    const j=await jfetch(u,{headers:{Authorization:'KakaoAK '+key},signal});
+    const d=j.documents?.[0];
+    if(!d) return '';
+    return d.road_address?.address_name || d.address?.address_name || '';
+  }catch(e){
+    log(`역지오코딩 실패 ${x},${y}: ${e.message}`);
+    return '';
+  }
+}
+function eventSignature(x){
+  const road=(x.road||'').replace(/\s+/g,'');
+  const msg=(x.msg||'').replace(/\s+/g,'');
+  const start=(x.start||'').replace(/\D/g,'').slice(0,12);
+  const c=x.coord;
+  const gx=c?Math.round(c.x*1000):0, gy=c?Math.round(c.y*1000):0;
+  return `${x.eventType}|${road}|${msg}|${start}|${gx}|${gy}`;
+}
+function dedupeItsEvents(arr){
+  const out=[], seen=new Map();
+  for(const x of arr){
+    const sig=eventSignature(x);
+    if(seen.has(sig)){
+      const old=seen.get(sig);
+      old.distance=Math.min(old.distance,x.distance);
+      continue;
+    }
+    seen.set(sig,x); out.push(x);
+  }
+  return out;
+}
+async function enrichItsAddresses(arr,key){
+  const signal=AbortSignal.timeout(3000);
+  for(let i=0;i<arr.length&&!signal.aborted;i+=4) await Promise.all(arr.slice(i,i+4).map(async x=>{
+    if(x.coord){
+      const full=await reverseGeocodeKakao(x.coord.x,x.coord.y,key,signal);
+      x.fullAddress=full;
+    }else x.fullAddress='';
+  }));
+  return arr;
+}
+function displayItsLocation(x){
+  const addr=x.fullAddress||'';
+  if(addr){
+    if(x.road && !addr.includes(x.road)) return `${x.road} · ${addr}`;
+    return addr;
+  }
+  return x.road||'위치정보 없음';
+}
+function itsSeverityLabel(s){
+  return s>=3?['🔴 높음','bad']:s===2?['주의','warn']:['🟢 참고','good'];
+}
+function fmtDistance(m){
+  if(!Number.isFinite(m))return '좌표없음';
+  return m<1000?`${Math.round(m)}m`:`${(m/1000).toFixed(1)}km`;
+}
+async function runCheck(){
+  const depart=departureDate();
+  // 실제 API 키는 브라우저가 아니라 Cloudflare Worker Secret에 저장됩니다.
+  const key='__SERVER__', dataKey='__SERVER__';
+  if(!$('origin').value.trim()){alert('출발지 주소를 입력해 주세요.');return;} if(!$('destination').value.trim()){alert('도착지 주소를 입력해 주세요.');return;}
+  if($('runButton').disabled)return; $('runButton').disabled=true; $('loading').classList.remove('hidden'); $('result').classList.add('hidden'); $('log').textContent='점검 시작'; $('loadingRoute').textContent=''; $('loadingStatus').textContent='주소 확인 중…';
+  try{
+    const inputs=[$('origin'),$('destination'),...waypointInputs()];
+    const addresses=await Promise.allSettled(inputs.map(input=>geocodeInput(input,key)));
+    const unresolved=addresses.find(address=>address.status==='rejected');
+    if(unresolved) throw unresolved.reason;
+    const [o,d,...wps]=addresses.map(address=>address.value);
+    if(!wps.length) log('경유지 없음: 출발지 → 도착지 직행 경로로 점검합니다.');
+    const confirmLines=[
+      '검색된 주소를 확인해 주세요.',
+      '',
+      '출발지: '+o.display,
+      ...wps.map((w,i)=>`경유지 ${i+1}: ${w.display}`),
+      '도착지: '+d.display,
+      '',
+      '입력한 주소와 맞습니까? 확인을 누르면 이 순서로 위험점검을 진행합니다.'
+    ].join('\n');
+    if(!confirm(confirmLines)){ log('사용자가 주소 확인 단계에서 점검을 취소했습니다.'); return; }
+    log(`출발지 매칭: ${o.matched} [${o.method}]`);
+    wps.forEach((w,i)=>log(`경유지 ${i+1} 매칭: ${w.matched} [${w.method}]`));
+    log(`도착지 매칭: ${d.matched} [${d.method}]`);
+    log(`좌표변환 완료`);
+    $('loadingStatus').textContent='자동차 경로 조회 중…';
+    const rt=await route(o,d,key,wps), pts=routePoints(rt);
+    $('loadingRoute').textContent='경로 확인 · '+(rt.summary.distance/1000).toFixed(1)+' km · 예상 '+Math.round(rt.summary.duration/60)+'분';
+    const pending=new Set(['기상','과거 사고위험','실시간 교통(ITS)']);
+    function updateProgress(){
+      $('loadingStatus').textContent=pending.size
+        ? '추가 조회 중 · '+[...pending].join(' · ')
+        : '종합 위험점검 결과 정리 중…';
+    }
+    function markComplete(label){
+      pending.delete(label);
+      updateProgress();
+    }
+    updateProgress();
+    log(`경로 완료: ${(rt.summary.distance/1000).toFixed(1)} km / 경로점 ${pts.length}개`);
+
+    let itsAll=[], itsNear=[], itsErr=null, itsCache=null;
+    const itsKey='__SERVER__';
+    const itsTask=(async()=>{
+    if(itsKey){
+      try{
+        const bounds=routeBounds(pts,0.08);
+        log(`ITS 돌발정보 조회 범위: ${bounds.minX.toFixed(4)},${bounds.minY.toFixed(4)} ~ ${bounds.maxX.toFixed(4)},${bounds.maxY.toFixed(4)}`);
+        const ij=await itsEventInfo(itsKey,bounds);
+        itsCache=ij._cache||null;
+        itsAll=extractItsEvents(ij).map(ev=>normalizeItsEvent(ev,pts));
+        itsAll=dedupeItsEvents(itsAll);
+        // 경로 1km 이내를 기본 "경로 인접"으로 판단
+        itsNear=dedupeItsEvents(itsAll.filter(x=>x.distance<=1000))
+          .sort((a,b)=>b.severity-a.severity || a.distance-b.distance);
+        // 화면에 보여줄 이벤트는 좌표를 실제 행정주소로 변환
+        await enrichItsAddresses(itsNear.slice(0,20),key);
+        log(`ITS 돌발정보(중복제거): 조회범위 ${itsAll.length}건 / 경로 1km 이내 ${itsNear.length}건`);
+      }catch(e){
+        itsErr=e.message||String(e);
+        log('ITS 조회 실패: '+itsErr);
+      }
+    }else{
+      log('ITS 인증키 없음: 실시간 사고·공사·통제 조회 생략');
+    }
+    })().finally(()=>markComplete('실시간 교통(ITS)'));
+    let risks={regions:[],items:[],error:null,year:'-'};
+    const tripPoints=[o,...wps,d];
+    const labels=['출발지',...wps.map((_,i)=>`경유지 ${i+1}`),'도착지'];
+
+    const legSecs=legDurations(rt,tripPoints);
+    const eta=[depart]; let cumulative=0;
+    for(const sec of legSecs){ cumulative+=sec; eta.push(addSeconds(depart,cumulative)); }
+
+    const weatherRequests=new Map();
+    const riskTask=Promise.allSettled([collectRisks(pts,key,dataKey)])
+      .finally(()=>markComplete('과거 사고위험'));
+    const weatherTask=Promise.allSettled(tripPoints.map(p=>{
+      const g=toGrid(p.y,p.x), k=g.nx+','+g.ny;
+      if(!weatherRequests.has(k)) weatherRequests.set(k,weather(p.y,p.x,dataKey,depart));
+      return weatherRequests.get(k);
+    })).finally(()=>markComplete('기상'));
+    const [riskResults,weatherResults]=await Promise.all([riskTask,weatherTask,itsTask]);
+    const settled=[...riskResults,...weatherResults];
+    if(settled[0].status==='fulfilled') risks=settled[0].value;
+    else { risks.error=settled[0].reason?.message||String(settled[0].reason); log('사고위험 전체 조회 실패: '+risks.error); }
+
+    const weatherPoints=tripPoints.map((p,i)=>{
+      const s=settled[i+1];
+      if(s.status!=='fulfilled'){
+        const err=s.reason?.message||String(s.reason);
+        log(`${labels[i]} 기상 조회 실패: ${err}`);
+        return {label:labels[i],place:p.display,eta:eta[i],error:err,row:null,score:{score:0,label:'조회오류',cls:'bad',reason:err}};
+      }
+      const w=s.value, row=nearestForecast(w.rows,eta[i]), score=pointWeatherScore(row);
+      return {label:labels[i],place:p.display,eta:eta[i],weather:w,row,score};
+    });
+    const maxWeather=weatherPoints.reduce((a,b)=>b.score.score>a.score.score?b:a,weatherPoints[0]);
+    const ws={score:maxWeather?.score.score||0,reasons:weatherPoints.filter(x=>x.score.score>0).map(x=>`${x.label} ${x.score.reason}`)};
+
+    const timelineHours=pickTimelineHours(depart);
+    const ymd=localYmd(depart);
+    const timelineData=weatherPoints.map(x=>{
+      const rows=x.weather?.rows||[];
+      return {
+        label:x.label,
+        place:x.place,
+        cells:timelineHours.map(h=>{
+          const r=nearestForecastAtHour(rows,ymd,h);
+          const c=timelineCell(r); if(r?.historical)c.html+='<br><span class="hint">이전 발표 예보</span>'; else if(!r)c.html='<span class="warn">'+(x.error?'조회 실패':'자료 미제공')+'</span>';
+          return {...c,row:r};
+        })
+      };
+    });
+    const weatherSummary=buildWeatherSummary(weatherPoints,timelineData,timelineHours,depart);
+    const weatherOnset=firstWeatherOnset(timelineData,timelineHours,depart);
+    const severe=risks.items.filter(x=>(+x.tot_dth_dnv_cnt||0)>0 || (+x.tot_se_dnv_cnt||0)>=3).length;
+
+
+    $('routeText').textContent=[o.display,...wps.map(w=>w.display),d.display].join(' → ');
+    $('distance').textContent=(rt.summary.distance/1000).toFixed(1)+' km';
+    $('duration').textContent=Math.round(rt.summary.duration/60)+'분';
+    $('riskCount').textContent=risks.error?'조회오류':(risks.items.length+'건 ('+risks.year+')'); $('riskCount').className='value '+(risks.error?'bad':risks.items.length?'warn':'good');
+    const anyWeatherError=weatherPoints.some(x=>x.error||!x.row)||timelineData.some(row=>row.cells.some((c,i)=>!c.row&&new Date(+ymd.slice(0,4),+ymd.slice(4,6)-1,+ymd.slice(6,8),timelineHours[i])>=depart));
+    const wholeDayScore=weatherSummary.grade.txt.includes('위험')?2:weatherSummary.grade.txt.includes('주의')?1:0;
+    // 종합위험도: 현재 ITS 돌발 > 당일 기상 > 과거 사고위험 순으로 반영
+    let totalScore=0;
+    const itsMax=itsNear.reduce((m,x)=>Math.max(m,x.severity),0);
+    if(itsMax>=3) totalScore+=3;
+    else if(itsMax===2) totalScore+=2;
+    else if(itsNear.length) totalScore+=1;
+    totalScore+=wholeDayScore;
+    if(severe) totalScore+=1;
+    const incomplete=!!(itsErr||itsCache||risks.error||risks.year==='확인불가'||anyWeatherError||weatherPoints.some(x=>!x.row));
+    const grade=totalScore>=3?['위험','bad']:totalScore>=1?['주의','warn']:(incomplete?['확인 필요','unknown']:['🟢 양호','good']);
+    $('weatherRisk').textContent=wholeDayScore>=2?'높음':wholeDayScore===1?'주의':(anyWeatherError?'일부 조회오류':'낮음');
+    $('weatherRisk').className='value '+(wholeDayScore>=2?'bad':wholeDayScore===1?'warn':anyWeatherError?'warn':'good');
+    $('grade').textContent=grade[0]; $('grade').className='grade '+grade[1];
+const reasons=[];
+    if(severe) reasons.push(`사망사고 또는 중상사고 비중이 높은 사고위험 후보 ${severe}곳`);
+    else if(risks.items.length) reasons.push(`최신 제공연도(${risks.year}) 사고위험 후보 ${risks.items.length}곳`);
+    if(ws.score>=2) reasons.push('눈·강풍 등 기상 위험조건');
+    else if(ws.score===1) reasons.push(ws.reasons.join(', ')||'기상 주의조건');
+    
+    if(!reasons.length) reasons.push('현재 조회 가능한 사고위험·기상·유고 조건에서 뚜렷한 위험요인 미검출');
+    const gradeText=grade[0]==='확인 필요'?'일부 자료가 미확인 또는 과거 조회자료입니다. 출발 전 별도 확인이 필요합니다.':grade[0].includes('위험')
+      ? '🔴 위험: 즉시 확인이 필요한 위험요인이 있습니다. 우회·시간조정 등 적극적인 조치를 검토하세요.'
+      : grade[0].includes('주의')
+      ? '🔴 주의: 평소보다 주의가 필요한 요인이 있습니다. 아래 근거를 확인하고 감속·안전거리 확보 등 예방조치를 적용하세요.'
+      : '🟢 양호: 현재 조회 가능한 데이터에서 특별한 위험요인이 확인되지 않았습니다. 일반 안전운전 기준은 계속 준수해야 합니다.';
+    $('gradeExplain').innerHTML=`<b>${gradeText}</b><br>${reasons.map(x=>'• '+esc(x)).join('<br>')}<br><span class="hint">※ “양호”는 위험이 전혀 없다는 뜻이 아니라, 현재 연결된 데이터에서 추가 위험신호가 확인되지 않았다는 의미입니다.</span>`;
+
+    const checks=[
+      ['자동차 경로','완료',`추천경로 ${ (rt.summary.distance/1000).toFixed(1)}km · 도로 유고/전체차선 통제 반영 옵션 적용`,'good'],
+      ['사고위험 참고구간',risks.error?'조회오류':(risks.items.length?`${risks.items.length}건 후보`:'특이사항 없음'),risks.error?risks.error:`최신 제공연도 ${risks.year} · ${risks.regions.map(r=>r.name).join(', ')} 내 링크기반 사고위험 참고구간 조회`,risks.error?'bad':risks.items.length?'warn':'good'],
+      ['기상',wholeDayScore>=2?'위험':wholeDayScore===1?'주의':(anyWeatherError?'일부 조회오류':'양호'),weatherSummary.headline,wholeDayScore>=2?'bad':wholeDayScore===1?'warn':anyWeatherError?'warn':'good'],
+      ['현재 사고·공사·통제',!itsKey?'미조회':itsErr?'조회오류':itsNear.length?`${itsNear.length}건 주의`:'특이사항 없음',!itsKey?'ITS 인증키 입력 필요':itsErr?itsErr:itsNear.length?`경로 1km 이내 현재 돌발정보 ${itsNear.length}건 확인`:'경로 1km 이내 현재 돌발정보 없음',!itsKey||itsErr?'warn':itsNear.length?'bad':'good']
+    ];
+    $('checks').innerHTML=checks.map(x=>`<tr><td>${x[0]}</td><td class="${x[3]}"><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('');
+
+    const sorted=[...risks.items].sort((a,b)=>(+b.tot_dth_dnv_cnt*20 + +b.tot_se_dnv_cnt*5 + +b.tot_acc_cnt)-(+a.tot_dth_dnv_cnt*20 + +a.tot_se_dnv_cnt*5 + +a.tot_acc_cnt)).slice(0,15);
+    const itsNow=dtText(new Date());
+    $('itsUpdated').textContent=itsCache?.savedAt?dtText(new Date(itsCache.savedAt)):itsErr?'미확인':itsNow;
+    if(!itsKey){
+      $('itsStatus').innerHTML='<span class="warn"><b>ITS 실시간 교통정보 연동 상태를 확인 중입니다.</b></span>';
+      $('itsNearCount').textContent='-'; $('itsTopRisk').textContent='-';
+      $('itsRows').innerHTML='<tr><td colspan="5">관리자에게 ITS 연동 상태를 확인해 주세요.</td></tr>';
+      
+    }else if(itsErr){
+      $('itsStatus').innerHTML=`<span class="bad"><b>ITS 조회 실패:</b> ${esc(itsErr)}</span>`;
+      $('itsNearCount').textContent='-'; $('itsTopRisk').textContent='-';
+      $('itsRows').innerHTML=`<tr><td colspan="5" class="bad">${esc(itsErr)}</td></tr>`;
+      
+    }else{
+      $('itsStatus').innerHTML=itsCache?`<b class="warn">최근 저장 자료 · 실시간 조회 실패 (${esc(itsCache.ageMinutes??'?')}분 전)</b>`:`조회시각 <b>${itsNow}</b> · 실제 주행경로 1km 이내 실시간 돌발정보 <b>${itsNear.length}건</b>을 확인했습니다.`;
+      $('itsNearCount').textContent=itsNear.length+'건';
+      const top=itsNear[0];
+      $('itsTopRisk').textContent=top?itsSeverityLabel(top.severity)[0]:'🟢 없음';
+      $('itsTopRisk').className='value '+(top?itsSeverityLabel(top.severity)[1]:'good');
+      $('itsRows').innerHTML=itsNear.length?itsNear.slice(0,20).map(x=>{
+        const sl=itsSeverityLabel(x.severity);
+        const detail=[x.msg,x.lanes].filter(Boolean).join(' / ');
+        return `<tr>
+          <td class="${sl[1]}"><b>${esc(x.eventType)}</b><br><span class="hint">${sl[0]}</span></td>
+          <td><b>${esc(displayItsLocation(x))}</b>${x.coord?`<br><span class="hint">좌표 ${x.coord.y.toFixed(5)}, ${x.coord.x.toFixed(5)}</span>`:''}</td>
+          <td>${esc(fmtItsDate(x.start))}</td>
+          <td>${esc(detail||'-')}</td>
+          <td><b>${fmtDistance(x.distance)}</b></td>
+        </tr>`;
+      }).join(''):'<tr><td colspan="5" class="good"><b>조회 자료상 경로 1km 이내 돌발정보 없음 (안전 보장 아님)</b></td></tr>';
+    }
+
+    $('riskRows').innerHTML=risks.error
+      ? `<tr><td colspan="6" class="bad">${esc(risks.error)}</td></tr>`
+      : (sorted.length ? sorted.map(x=>{
+          const s={
+            accidents:numVal(x.tot_acc_cnt),
+            deaths:numVal(x.tot_dth_dnv_cnt),
+            serious:numVal(x.tot_se_dnv_cnt)
+          };
+          const score=s.accidents+s.serious*2+s.deaths*5;
+          const g=(s.deaths>=1||score>=12)
+            ? {label:'🔴 높음',cls:'bad',desc:'중대사고 또는 사고빈도가 상대적으로 높음'}
+            : (s.serious>=1||score>=5)
+              ? {label:'🔴 주의',cls:'warn',desc:'사고·중상 이력이 있어 통과 시 주의 필요'}
+              : {label:'🟢 참고',cls:'good',desc:'제공자료상 중대사고 지표가 상대적으로 낮음'};
+          return `<tr>
+            <td>${esc(x.acc_risk_area_nm||'위치정보 제공')} <span class="pill">${esc(x._year||risks.year)}</span></td>
+            <td>${s.accidents||'-'}</td>
+            <td>${s.deaths||'-'}</td>
+            <td>${s.serious||'-'}</td>
+            <td><span class="pill ${g.cls}">${g.label}</span></td>
+            <td>${g.desc}</td>
+          </tr>`;
+        }).join('')
+        : '<tr><td colspan="6">조회된 사고위험 참고정보가 없습니다.</td></tr>');
+    const now=new Date();
+    const nowTxt=dtText(now);
+    const bases=[...new Set(weatherPoints.filter(x=>x.weather).map(x=>`${x.weather.baseDate.slice(0,4)}-${x.weather.baseDate.slice(4,6)}-${x.weather.baseDate.slice(6,8)} ${x.weather.baseTime.slice(0,2)}:${x.weather.baseTime.slice(2,4)}`))];
+    $('weatherMeta').innerHTML=`조회시각: <b>${nowTxt}</b> · 기상청 발표기준: <b>${bases.join(', ')||'일부 조회 실패'}</b><br>※ 경유지·도착지 시간은 자동차 경로 예상 소요시간으로 자동 계산합니다.`;
+    $('weatherSummary').innerHTML=`<b class="${weatherSummary.grade.cls}">${weatherSummary.grade.txt}</b> — ${esc(weatherSummary.headline)}`
+      +(weatherOnset?`<br><b>기상 변화 시작 참고:</b> ${String(weatherOnset.h).padStart(2,'0')}시경 ${esc(weatherOnset.label)} — ${esc(weatherOnset.reason)}`
+        :`<br><b>복귀시간대 참고:</b> 확인된 예보 범위에서 뚜렷한 강수·강풍 신호 없음`)
+      +(weatherSummary.messages.length?`<br><span class="hint">${weatherSummary.messages.slice(0,4).map(m=>'• '+esc(m)).join('<br>')}</span>`:'')
+      +`<br><span class="hint">※ 기상청 단기예보(SKY·PTY·POP·TMP·WSD) 기반입니다. 시간대 표는 당일 변화를 한눈에 보기 위한 3시간 간격 요약이며, 실제 예보 데이터는 시간별 자료에서 추출합니다.</span>`;
+
+    $('timelineHead').innerHTML='<th>지역</th>'+timelineHours.map(h=>`<th>${String(h).padStart(2,'0')}시</th>`).join('');
+    $('timelineRows').innerHTML=timelineData.map(row=>`<tr>
+      <td><b>${esc(row.label)}</b><br><span class="result-address">${addressLines(row.place)}</span></td>
+      ${row.cells.map(c=>`<td class="${c.score>=2?'bad':c.score===1?'warn':''}">${c.html}</td>`).join('')}
+    </tr>`).join('');
+
+    $('weatherRows').innerHTML=weatherPoints.map(x=>{
+      if(x.error) return `<tr><td>${esc(x.label)}<br><span class="result-address">${addressLines(x.place)}</span></td><td>${dtText(x.eta)}</td><td colspan="5" class="bad">${esc(x.error)}</td><td class="bad">조회오류</td></tr>`;
+      const r=x.row;
+      if(!r) return `<tr><td>${esc(x.label)}<br><span class="result-address">${addressLines(x.place)}</span></td><td>${dtText(x.eta)}</td><td colspan="5">예보 데이터 없음</td><td class="warn">자료없음</td></tr>`;
+      return `<tr>
+        <td><b>${esc(x.label)}</b><br><span class="result-address">${addressLines(x.place)}</span></td>
+        <td>${dtText(x.eta)}<br><span class="hint">예보 ${r.time.slice(0,2)}:${r.time.slice(2,4)}</span></td>
+        <td>${weatherIcon(r)} ${skyName(r.SKY)}</td>
+        <td>${esc(r.POP??'-')}%</td>
+        <td>${ptyName(r.PTY)}</td>
+        <td>${esc(r.TMP??'-')}℃</td>
+        <td>${esc(r.WSD||'-')}m/s</td>
+        <td class="${x.score.cls}"><b>${x.score.label}</b><br><span class="hint">${esc(x.score.reason)}</span></td>
+      </tr>`;
+    }).join('');
+
+    $('coverage').textContent=(incomplete?'자료 확인 필요: '+[itsErr?'ITS 미조회':'',itsCache?'ITS 저장자료 사용':'',risks.error?'과거 사고자료 미조회':'',anyWeatherError?'기상 일부 미확인':''].filter(Boolean).join(' · '):'조회 자료 기준 점검 완료')+' · '+dtText(new Date());
+    const groups=[['기본 필수점검',['타이어·제동장치·등화장치 등 차량 상태 확인','운전자 피로·졸음 및 건강상태 확인','운전자·동승자 안전벨트 착용 확인','이동경로 및 안전한 주차·현장 접근 여건 확인','현장 특성에 맞는 보호구 및 안전용품 준비']]];
+    const extra=[]; const forecasts=weatherPoints.map(x=>x.row).concat(timelineData.flatMap(x=>x.cells.map(c=>c.row))).filter(Boolean);
+    if(forecasts.some(r=>+r.POP>=70||['1','4'].includes(String(r.PTY))))extra.push(['강수 대비 와이퍼·타이어 확인, 감속 및 안전거리 확보','강수확률 70% 이상 또는 비 예보']);
+    if(forecasts.some(r=>['2','3'].includes(String(r.PTY))||(+r.TMP<=0&&r.TMP!=null)))extra.push(['눈·결빙 취약구간 확인 및 필요 시 우회·출장 연기 검토','눈·진눈깨비 예보 또는 영하 기온']);
+    if(forecasts.some(r=>+r.WSD>=5))extra.push(['강풍 대비 낙하물·교량 통과 위험 확인','풍속 5m/s 이상 예보']);
+    if(forecasts.some(r=>+r.TMP>=33))extra.push(['폭염 대비 식수·휴식장소 확보','기온 33℃ 이상 예보']);
+    if(forecasts.some(r=>r.TMP!=null&&+r.TMP<=-10))extra.push(['한파 대비 방한용품 준비 및 외부 노출 최소화','기온 -10℃ 이하 예보']);
+    if(wholeDayScore||anyWeatherError)extra.push(['기상특보 및 노면 상태 별도 확인',anyWeatherError?'기상 자료 일부 미확인':'당일 기상 주의 요인 있음']);
+    if(itsNear.length)extra.push(['사고·공사·통제 상세정보 확인 및 필요 시 대체경로 확보','경로 1km 이내 사고·공사·통제 '+itsNear.length+'건']);
+    if(itsErr||itsCache||!itsKey)extra.push(['최신 교통·통제정보 별도 확인',itsCache?'실시간 교통정보 대신 저장자료 사용':'실시간 교통정보 미조회']);
+    if(severe||risks.items.length)extra.push(['사고위험 참고지역 통행 시 감속 및 방어운전',risks.items.length?'사고위험 참고구간 '+risks.items.length+'건':'경로상 주의 요인 있음']);
+    if(incomplete)extra.push(['미확인 자료 보완 후 출발 여부 판단','일부 자료 미조회']);
+    if(grade[1]==='bad')extra.push(['관리자 협의 및 출장 연기·경로 변경 검토','종합판정 위험']);
+    if(extra.length)groups.push(['위험요인별 추가점검',extra]);
+    renderActions(groups);
+    labelTables(); $('result').classList.remove('hidden');
+  }catch(e){ log('ERROR: '+(e.stack||((e.name||'Error')+': '+e.message))); alert('점검 중 오류: '+e.message+'\n\n개발 로그를 확인해 주세요.'); }
+  finally{$('loading').classList.add('hidden');$('runButton').disabled=false;}
+}
+
+function renderActions(groups){
+ // v61.3: 출발 전 자가점검 — 큰 체크 카드, 필수/추가 구분, 추가 사유 표시, 진행 상태 고정 표시
+ const root=$('actionsList'); let idx=0, doneAt=null;
+ const item=(a,kind)=>{const [t,why]=Array.isArray(a)?a:[a,''];idx++;
+   return `<label class="action-check sc-item sc-${kind}"><input type="checkbox" class="safety-check"><span class="sc-num" aria-hidden="true">${idx}</span><span class="sc-text">${esc(t)}${why?`<small class="sc-why">사유: ${esc(why)}</small>`:''}</span></label>`;};
+ root.innerHTML=groups.map(([title,items],gi)=>{const kind=gi===0?'must':'extra';
+   return `<section class="action-group sc-group sc-group-${kind}"><h4><span class="sc-badge">${gi===0?'필수':'추가'}</span>${esc(title)}<span class="sc-count"></span></h4>${items.map(a=>item(a,kind)).join('')}</section>`;}).join('');
+ function update(){
+  const all=[...root.querySelectorAll('.safety-check')],n=all.filter(x=>x.checked).length,left=all.length-n,done=all.length>0&&left===0,pct=all.length?Math.round(n/all.length*100):0;
+  all.forEach(x=>x.closest('.sc-item').classList.toggle('is-done',x.checked));
+  root.querySelectorAll('.sc-group').forEach(g=>{const c=[...g.querySelectorAll('.safety-check')],k=c.filter(x=>x.checked).length;g.querySelector('.sc-count').textContent=`${k} / ${c.length}`;g.classList.toggle('is-done',k===c.length);});
+  if(done&&!doneAt)doneAt=new Date(); if(!done)doneAt=null;
+  $('selfCheck')?.classList.toggle('is-done',done);
+  $('actionProgress').innerHTML=`<div class="sc-status ${done?'ok':'todo'}"><span class="sc-icon" aria-hidden="true">${done?'✅':'⚠️'}</span><div class="sc-msg"><b>${done?'출발 준비 완료':'미완료 · '+left+'개 항목 확인 필요'}</b><span>${done?'모든 항목 확인 · '+esc(dtText(doneAt)):n+' / '+all.length+'개 확인 · '+pct+'%'}</span></div>${done?'':'<button type="button" class="sc-next">다음 항목 ↓</button>'}</div><div class="sc-bar"><i style="width:${pct}%"></i></div>`;
+ }
+ root.onchange=update;
+ $('actionProgress').onclick=e=>{
+  if(!e.target.closest('.sc-next'))return;
+  const first=root.querySelector('.safety-check:not(:checked)'); if(!first)return;
+  const row=first.closest('.sc-item'); row.scrollIntoView({behavior:'smooth',block:'center'});
+  row.classList.remove('sc-flash'); void row.offsetWidth; row.classList.add('sc-flash'); first.focus({preventScroll:true});
+ };
+ update();
+}
+function exactAddressCandidate(p,raw){
+  const norm=v=>String(v||'').trim().replace(/\s+/g,' ').replace(/산\s*(?=\d)/g,'산 ').replace(/(동|리|가|읍|면|로|길)(?=산?\d)/g,'$1 ');
+  const q=norm(raw);
+  return p.method==='주소검색' && /\d$/.test(q) && [p.display,p.road].some(v=>{const a=norm(v);return a===q||a.endsWith(' '+q);});
+}
+const ORIGIN_KEY='field-trip-safety.test.default-origin.v1';
+function restoreOrigin(){const input=$('origin');input.readOnly=false;input.disabled=false;try{const p=JSON.parse(localStorage.getItem(ORIGIN_KEY)||'null');if(p&&typeof p.display==='string'&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=124&&p.x<=132&&p.y>=32&&p.y<=39){chooseAddr($('origin'),p);$('originNote').textContent='저장된 기본 출발지를 사용 중입니다.';return;}}catch(e){} $('originNote').textContent='저장된 기본 출발지가 없습니다. 주소를 검색하여 저장해 주세요.';}
+async function saveOrigin(){const input=$('origin'),button=$('saveOriginButton');if(!input.value.trim()){input.focus();$('originNote').textContent='출발지 주소를 입력해 주세요.';return;}button.disabled=true;clearTimeout(autocompleteTimers.get(input.id));autocompleteTimers.delete(input.id);try{const p=await geocodeInput(input,'__SERVER__');if(input.value.trim()!==p.display)throw new Error('주소가 변경되었습니다. 다시 저장해 주세요.');localStorage.setItem(ORIGIN_KEY,JSON.stringify(p));$('originNote').textContent='기본 출발지 저장 완료 · 다음 접속 시 자동 적용됩니다.';}catch(e){$('originNote').textContent='저장하지 못했습니다: '+e.message;}finally{button.disabled=false;}}
+function labelTables(){document.querySelectorAll('table').forEach(t=>{const heads=[...t.querySelectorAll('thead th')].map(h=>h.textContent);t.querySelectorAll('tbody tr').forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.label=heads[i]||'';i+=c.colSpan;});});});}
+document.addEventListener('DOMContentLoaded',()=>{setupAddressAutocomplete($('destination'));setupAddressAutocomplete($('origin'));restoreOrigin();$('origin').addEventListener('input',()=>{$('originNote').textContent='수정한 주소는 바로 사용할 수 있습니다. 기본 주소로 유지하려면 저장하세요.';});});
+</script>
+</body></html>
