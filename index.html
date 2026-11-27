@@ -374,7 +374,7 @@ body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic"
     </div>
 <div class="card">
       <b class="section-heading section-action">종합판정 상세</b>
-      <div id="gradeExplain" style="margin-top:10px;line-height:1.7"></div><div id="coverage" class="hint" role="status"></div><section id="selfCheck" aria-labelledby="selfCheckTitle"><div class="sc-top"><div><span class="sc-eyebrow">출발 전 자가점검</span><h3 id="selfCheckTitle">출발 전 예방조치 확인</h3></div><span id="scCounter" class="sc-counter" aria-hidden="true">0 / 0</span></div><p class="sc-sub">실제로 확인한 항목을 눌러 체크하세요. 모두 체크하면 ‘출발 준비 완료’로 표시됩니다.</p><div class="sc-bar" aria-hidden="true"><i id="scBar"></i></div><div id="actionProgress" role="status" aria-live="polite"></div><div id="actionsList"></div></section><div class="hint">이 점검은 이동경로 참고용이며 현장 작업 위험성평가 및 출발 승인 절차를 대체하지 않습니다. 운전 중 조작하지 마세요.</div><button type="button" class="secondary print-button" onclick="printResult()">점검 결과 인쇄 / PDF 저장</button>
+      <div id="gradeExplain" style="margin-top:10px;line-height:1.7"></div><div id="coverage" class="hint" role="status"></div><section id="selfCheck" aria-labelledby="selfCheckTitle"><div class="sc-top"><div><span class="sc-eyebrow">출발 전 자가점검</span><h3 id="selfCheckTitle">출발 전 예방조치 확인</h3></div><span id="scCounter" class="sc-counter" aria-hidden="true">0 / 0</span></div><p class="sc-sub">실제로 확인한 항목을 눌러 체크하세요. 모두 체크하면 ‘출발 준비 완료’로 표시됩니다.</p><div class="sc-bar" aria-hidden="true"><i id="scBar"></i></div><div id="actionProgress" role="status" aria-live="polite"></div><div id="actionsList"></div></section><div class="hint">이 점검은 이동경로 참고용이며 현장 작업 위험성평가 및 출발 승인 절차를 대체하지 않습니다. 운전 중 조작하지 마세요.</div><button type="button" class="secondary print-button" onclick="printResult()">자가점검 인쇄 / PDF 저장</button>
     </div>
 <div class="card" id="tbmCard" hidden><div id="tbmRoot"></div></div>
 <div class="card" style="opacity:.94">
@@ -1621,6 +1621,7 @@ table{width:100%;border-collapse:collapse;margin-bottom:8px}th,td{border:1px sol
 </body></html>`;
 }
 function printTbm(r){
+  if(typeof inAppBrowser==='function'&&inAppBrowser()){ showOpenInChrome(); return; }
   const html=tbmDocHTML(r), w=window.open('','_blank');
   if(w){ w.document.open(); w.document.write(html+'<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script>'); w.document.close(); return; }
   const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
@@ -1628,30 +1629,68 @@ function printTbm(r){
   setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000);},400);
 }
 
-// v61.6: 휴대폰(네이버·카카오 등 앱 내 브라우저 포함)에서는 window.print()가 동작하지 않는 경우가 많아
-// 현재 화면을 새 창에 복사한 뒤 그 창에서 인쇄합니다. (TBM 인쇄와 같은 방식)
-function printResult(){
-  const mobile=/Android|iPhone|iPad|iPod|Mobile|NAVER|KAKAOTALK|Whale/i.test(navigator.userAgent);
-  if(!mobile){ window.print(); return; }
-  try{
-    document.querySelectorAll('input').forEach(i=>{
-      if(i.type==='checkbox'||i.type==='radio'){ if(i.checked) i.setAttribute('checked',''); else i.removeAttribute('checked'); }
-      else if(i.type!=='file') i.setAttribute('value',i.value);
-    });
-    const canv=[...document.querySelectorAll('canvas')].map(c=>{try{return c.toDataURL('image/png');}catch(e){return '';}});
-    const clone=document.documentElement.cloneNode(true);
-    clone.querySelectorAll('script').forEach(x=>x.remove());
-    clone.querySelectorAll('canvas').forEach((c,k)=>{ if(!canv[k])return; const im=document.createElement('img'); im.src=canv[k]; im.style.cssText=c.getAttribute('style')||''; im.style.maxWidth='100%'; c.replaceWith(im); });
-    clone.querySelectorAll('.sc-float').forEach(x=>x.remove());
-    const head=clone.querySelector('head'); if(head){ const b=document.createElement('base'); b.href=location.href; head.prepend(b); }
-    const html='<!DOCTYPE html>'+clone.outerHTML;
-    const w=window.open('','_blank');
-    if(w){ w.document.open(); w.document.write(html.replace(/<\/body>(?![\s\S]*<\/body>)/,'<script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body>')); w.document.close(); return; }
-    const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
-    f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
-    setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000);},500);
-  }catch(e){ console.warn('[인쇄] 새 창 인쇄 실패',e); window.print(); }
+// v61.7: 「점검 결과 인쇄 / PDF 저장」 → 출발 전 자가점검(체크리스트)만 A4로 인쇄
+// 네이버·카카오톡 등 앱 내 브라우저는 인쇄를 지원하지 않아 Chrome으로 열도록 안내
+function inAppBrowser(){ return /NAVER\(|KAKAOTALK|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|band\//i.test(navigator.userAgent); }
+function showOpenInChrome(){
+  const old=document.getElementById('openChromeBox'); if(old) old.remove();
+  const android=/Android/i.test(navigator.userAgent);
+  const url=location.href.replace(/^https?:\/\//,'');
+  const box=document.createElement('div'); box.id='openChromeBox';
+  box.style.cssText='position:fixed;inset:0;z-index:9999;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px';
+  box.innerHTML=`<div style="background:#fff;border-radius:18px;max-width:420px;width:100%;padding:22px;font-size:15px;line-height:1.6;color:#14283d">
+    <b style="font-size:18px">인쇄·PDF는 Chrome에서 해 주세요</b>
+    <p style="margin:10px 0 14px">지금 쓰시는 앱(네이버·카카오톡 등) 안의 브라우저는 인쇄 기능을 지원하지 않습니다.${android?' 아래 버튼으로 Chrome에서 같은 화면을 연 뒤 다시 점검·인쇄해 주세요.':' 오른쪽 아래 메뉴에서 <b>Safari로 열기</b>를 누른 뒤 다시 점검·인쇄해 주세요.'}<br><small style="color:#526579">※ 체크한 내용은 새 브라우저로 넘어가지 않습니다.</small></p>
+    ${android?`<a href="intent://${url}#Intent;scheme=https;package=com.android.chrome;end" style="display:block;text-align:center;background:#1558a5;color:#fff;border-radius:12px;padding:12px;font-weight:700;text-decoration:none">Chrome으로 열기</a>`:''}
+    <button type="button" style="display:block;width:100%;margin-top:8px;background:#e9f0f8;color:#17466f;border:0;border-radius:12px;padding:11px;font-size:15px" onclick="this.closest('#openChromeBox').remove()">닫기</button></div>`;
+  box.addEventListener('click',e=>{if(e.target===box)box.remove();});
+  document.body.appendChild(box);
 }
+function openPrintDoc(html){
+  if(inAppBrowser()){ showOpenInChrome(); return; }
+  const w=window.open('','_blank');
+  if(w){ w.document.open(); w.document.write(html.replace(/<\/body>(?![\s\S]*<\/body>)/,'<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body>')); w.document.close(); return; }
+  const f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000);},400);
+}
+function selfCheckDocHTML(){
+  const e=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const now=new Date(), pad=n=>String(n).padStart(2,'0');
+  const stamp=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const val=id=>{const el=document.getElementById(id);return el?(el.value||'').trim():'';};
+  const all=[...document.querySelectorAll('#actionsList .safety-check')];
+  const n=all.filter(x=>x.checked).length,total=all.length,done=total>0&&n===total;
+  const groups=[...document.querySelectorAll('#actionsList .sc-group')].map(g=>{
+    const title=(g.querySelector('h4')?.childNodes?[...g.querySelector('h4').childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('').trim():'');
+    const badge=g.querySelector('.sc-badge')?.textContent||'';
+    const items=[...g.querySelectorAll('.sc-item')].map(it=>{
+      const ck=it.querySelector('.safety-check')?.checked;
+      const why=it.querySelector('.sc-why')?.textContent||'';
+      const t=(it.querySelector('.sc-text')?.childNodes?[...it.querySelector('.sc-text').childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join('').trim():'');
+      return `<tr><td class="ck">${ck?'☑':'☐'}</td><td>${e(t)}${why?`<div class="why">${e(why)}</div>`:''}</td><td class="st ${ck?'ok':'no'}">${ck?'확인':'미확인'}</td></tr>`;
+    }).join('');
+    return `<h2><span class="bd">${e(badge)}</span>${e(title)}</h2><table><colgroup><col style="width:9%"><col><col style="width:14%"></colgroup><thead><tr><th>체크</th><th>점검 항목</th><th>결과</th></tr></thead><tbody>${items}</tbody></table>`;
+  }).join('');
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>출발 전 자가점검 ${e(stamp.slice(0,10))}</title><style>
+@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:#111;font-size:12.5px;line-height:1.5;margin:0;padding:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:20px;text-align:center;margin:0 0 12px;letter-spacing:-.02em}
+.info{width:100%;border-collapse:collapse;margin-bottom:10px}.info th,.info td{border:1px solid #333;padding:5px 8px;text-align:left}.info th{background:#f1f3f5;width:16%;white-space:nowrap}
+.sum{margin:10px 0 12px;padding:8px 10px;border:1.5px solid ${done?'#16a34a':'#b42318'};border-radius:6px;font-weight:700;color:${done?'#166534':'#b42318'}}
+h2{font-size:14px;margin:12px 0 6px}.bd{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:#e9eef5;margin-right:6px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #333;padding:6px 8px;vertical-align:middle}thead th{background:#f1f3f5}
+td.ck{text-align:center;font-size:16px}td.st{text-align:center;font-weight:700}td.st.ok{color:#166534}td.st.no{color:#b42318}
+.why{font-size:11px;color:#555;margin-top:2px}tr{break-inside:avoid}
+.foot{margin-top:14px;font-size:11px;color:#555}
+</style></head><body>
+<h1>출발 전 예방조치 자가점검</h1>
+<table class="info"><tr><th>출발지</th><td>${e(val('origin'))||'-'}</td></tr><tr><th>도착지</th><td>${e(val('destination'))||'-'}</td></tr><tr><th>출력 시각</th><td>${e(stamp)}</td></tr></table>
+<div class="sum">${done?`✅ 출발 준비 완료 — 모든 항목 확인 (${n} / ${total})`:`자가점검 미완료 — ${n} / ${total} 확인`}</div>
+${groups||'<p>점검 항목이 없습니다. 먼저 위험점검을 실행해 주세요.</p>'}
+<div class="foot">※ 이 점검은 이동경로 참고용이며 현장 작업 위험성평가 및 출발 승인 절차를 대체하지 않습니다.</div>
+</body></html>`;
+}
+function printResult(){ openPrintDoc(selfCheckDocHTML()); }
 function exactAddressCandidate(p,raw){
   const norm=v=>String(v||'').trim().replace(/\s+/g,' ').replace(/산\s*(?=\d)/g,'산 ').replace(/(동|리|가|읍|면|로|길)(?=산?\d)/g,'$1 ');
   const q=norm(raw);
